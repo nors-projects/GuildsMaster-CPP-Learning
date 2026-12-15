@@ -1,12 +1,27 @@
 #include <iostream>
+#include <string>
 
 int main()
 {
+	//Character Identity
+
+	std::string characterName = "NorS";
+    
+	std::string profession = "Blacksmith";
+
+	std::string guildRank = "Apprentice";
+
+
+    // Player Statics
+
 	int copperCoins = 200;
 
 	int health = 100;
 
 	int hunger = 20;
+
+
+	//Player Inventory
 
 	int ironOre = 5;
 
@@ -14,17 +29,20 @@ int main()
 
 	int hammer = 1;
 
+
+    //Game Interface
+
 	std::cout << "================================\n";
 
 	std::cout << "        GUILD'S MASTER          \n";
 
 	std::cout << "================================\n\n";
 
-	std::cout << "Character: NorS\n";
+	std::cout << "Character: " << characterName << "\n";
 
-	std::cout << "Profession: Blacksmith\n";
+	std::cout << "Profession: " << profession << "\n";
 
-	std::cout << "Guild Rank: Apprentice\n\n";
+	std::cout << "Guild Rank: " << guildRank << "\n\n";
 
 	std::cout << "--------- PLAYER STATS ---------\n\n";
 
