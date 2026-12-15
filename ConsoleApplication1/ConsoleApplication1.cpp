@@ -2,6 +2,18 @@
 
 int main()
 {
+	int copperCoins = 200;
+
+	int health = 100;
+
+	int hunger = 20;
+
+	int ironOre = 5;
+
+	int wood = 10;
+
+	int hammer = 1;
+
 	std::cout << "================================\n";
 
 	std::cout << "        GUILD'S MASTER          \n";
@@ -16,19 +28,19 @@ int main()
 
 	std::cout << "--------- PLAYER STATS ---------\n\n";
 
-	std::cout << "Health: 100\n";
+	std::cout << "Health: " << health << "\n";
 
-	std::cout << "Hunger: 20\n";
+	std::cout << "Hunger: " << hunger << "\n";
 
-	std::cout << "Copper Coins: 150\n\n";
+	std::cout << "Copper Coins: " << copperCoins << "\n\n";
 
 	std::cout << "---------- INVENTORY ----------\n\n";
 
-	std::cout << "Iron Ore: 5\n";
+	std::cout << "Iron Ore: " << ironOre << "\n";
 
-	std::cout << "Wood: 10\n";
+	std::cout << "Wood: " << wood << "\n";
 
-	std::cout << "Hammer: 1\n\n";
+	std::cout << "Hammer: " << hammer << "\n\n";
 
 	std::cout << "================================\n";
 
