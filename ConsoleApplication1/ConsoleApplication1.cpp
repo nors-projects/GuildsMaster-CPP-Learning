@@ -12,7 +12,7 @@ int main()
 	std::string guildRank = "Apprentice";
 
 
-    // Player Statics
+    // Player Statistics
 
 	int copperCoins = 200;
 
@@ -28,6 +28,15 @@ int main()
 	int wood = 10;
 
 	int hammer = 1;
+
+
+	//Shop Variables
+
+	int ironOrePrice = 10;
+
+	int purchaseQuantity = 0;
+
+	int ironOreTotalCost = 0;
 
 
 	// Character Creation
@@ -78,6 +87,28 @@ int main()
 	std::cout << "Your medieval adventure begins!\n";
 
 	std::cout << "================================\n";
+
+
+	//Blacksmith Shop
+
+	std::cout << "================================\n";
+
+	std::cout << "        BLACKSMITH SHOP         \n";
+
+	std::cout << "================================\n\n";
+
+	std::cout << "Available copper coins: " << copperCoins << "\n";
+
+	std::cout << "Iron ore price: " << ironOrePrice << "\n\n";
+
+	std::cout << "How much iron ore would you like to buy?\n\n";
+
+    std::cin >> purchaseQuantity; 
+
+	ironOreTotalCost = ironOrePrice * purchaseQuantity;
+
+	std::cout << "Total cost: " << ironOreTotalCost << "\n\n";
+
 
     return 0;
 }
