@@ -121,32 +121,45 @@ int main()
 
 	// Purchase Transaction
 
-	totalWealth = totalWealth - ironOreTotalCost;
-	ironOre = ironOre + purchaseQuantity;
+	if (totalWealth >= ironOreTotalCost)
+	{
+		totalWealth = totalWealth - ironOreTotalCost;
+		ironOre = ironOre + purchaseQuantity;
 
+		std::cout << "================================\n";
+		std::cout << "       PURCHASE COMPLETED       \n";
+		std::cout << "================================\n\n";
+
+		goldCoins = totalWealth / 10000;
+		silverCoins = (totalWealth % 10000) / 100;
+		copperCoins = totalWealth % 100;
+		
+		std::cout << "-----------COIN POUCH-----------\n\n";
+		
+		std::cout << "Copper Coins: " << copperCoins << "\n";
+		std::cout << "Silver Coins: " << silverCoins << "\n";
+		std::cout << "Gold Coins: " << goldCoins << "\n\n";
+		
+		std::cout << "---------- INVENTORY ----------\n\n";
+		
+		std::cout << "Iron Ore: " << ironOre << "\n";
+		std::cout << "Wood: " << wood << "\n";
+		std::cout << "Hammer: " << hammer << "\n\n";
+		
+		std::cout << "Thank you for your purchase!\n";
+		std::cout << "================================\n";
+    }
+
+	else
+	{
 	std::cout << "================================\n";
-	std::cout << "       PURCHASE COMPLETED       \n";
+	std::cout << "        PURCHASE FAILED         \n";
 	std::cout << "================================\n\n";
 
-	goldCoins = totalWealth / 10000;
-	silverCoins = (totalWealth % 10000) / 100;
-	copperCoins = totalWealth % 100;
+	std::cout << "You do not have enough coins!\n\n";
 
-	std::cout << "-----------COIN POUCH-----------\n\n";
-
-	std::cout << "Copper Coins: " << copperCoins << "\n";
-	std::cout << "Silver Coins: " << silverCoins << "\n";
-	std::cout << "Gold Coins: " << goldCoins << "\n\n";
-
-	std::cout << "---------- INVENTORY ----------\n\n";
-
-	std::cout << "Iron Ore: " << ironOre << "\n";
-	std::cout << "Wood: " << wood << "\n";
-	std::cout << "Hammer: " << hammer << "\n\n";
-
-	std::cout << "Thank you for your purchase!\n";
-	std::cout << "================================\n";
-
+	std::cout << "Your wealth and inventory remain unchanged.\n";
+	}
 
 
 
