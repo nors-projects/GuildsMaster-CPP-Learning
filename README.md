@@ -30,6 +30,11 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 
 ### Currency System
 
+- Transaction validation using logical operators.
+- Protection against negative and zero purchase quantities.
+- Separate error messages for invalid quantities and insufficient funds.
+- Multiple transaction outcomes using if, else if and else statements.
+
 | Currency | Copper equivalent |
 |---|---:|
 | Copper | 1 |
@@ -83,9 +88,9 @@ Hammer: 1
 ### Phase 2 — Currency and Economy
 
 - [x] GM-006 — Purchase transactions and inventory updates
-- [x] GM-007 — Copper, silver and gold currency conversion (code review passed; final runtime testing pending)
+- [x] GM-007 — Copper, silver and gold currency conversion
 - [x] GM-008 — Conditional statements and affordability checks
-- [ ] GM-009 — Logical operators and transaction validation
+- [x] GM-009 — Logical operators and transaction validation
 - [ ] GM-010 — Selling resources
 - [ ] GM-011 — Boolean variables and equipment ownership
 - [ ] GM-012 — Basic crafting
@@ -131,6 +136,11 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Execution order | Transaction processing |
 | Single source of truth | Centralised wealth management |
 | Refactoring | Expanding existing trading systems |
+| Comparison operators | Purchase affordability checks |
+| Conditional statements | Transaction decision-making |
+| Logical operators | Combining multiple transaction requirements |
+| Transaction validation | Preventing invalid purchases |
+| Boundary testing | Testing exact affordability and quantity limits |
 
 ## Getting Started
 
@@ -142,8 +152,11 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 
 ## Known Limitations
 
-- Purchase affordability and negative quantity checks are not yet implemented.
-- Numerical input and character age are not yet validated.
+- Non-numerical and decimal input are not yet properly validated.
+- Extremely large numerical inputs may cause integer overflow.
+- Invalid purchase costs are displayed before transaction rejection.
+- Character age is not yet validated.
+- Selling resources is not yet implemented.
 - Currency conversion logic is repeated and will later be refactored into functions.
 - Gameplay follows a linear execution sequence.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
