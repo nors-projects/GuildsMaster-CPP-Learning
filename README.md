@@ -23,6 +23,10 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 - Basic inventory containing iron ore, wood and a hammer.
 - Interactive blacksmith shop with purchase cost calculations.
 - Wealth deduction and inventory updates following purchases.
+- Purchase affordability checks using conditional statements.
+- Protection against unaffordable transactions.
+- Purchase success and failure messages.
+- Wealth and inventory protection when funds are insufficient.
 
 ### Currency System
 
@@ -80,7 +84,7 @@ Hammer: 1
 
 - [x] GM-006 — Purchase transactions and inventory updates
 - [x] GM-007 — Copper, silver and gold currency conversion (code review passed; final runtime testing pending)
-- [ ] GM-008 — Conditional statements and affordability checks
+- [x] GM-008 — Conditional statements and affordability checks
 - [ ] GM-009 — Logical operators and transaction validation
 - [ ] GM-010 — Selling resources
 - [ ] GM-011 — Boolean variables and equipment ownership
