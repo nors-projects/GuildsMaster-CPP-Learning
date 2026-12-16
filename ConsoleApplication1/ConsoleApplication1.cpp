@@ -111,5 +111,33 @@ int main()
 	std::cout << "Total cost: " << ironOreTotalCost << "\n\n";
 
 
+	// Purchase Transaction
+
+	copperCoins = copperCoins - ironOreTotalCost;
+	ironOre = ironOre + purchaseQuantity;
+
+	std::cout << "================================\n";
+	std::cout << "       PURCHASE COMPLETED       \n";
+	std::cout << "================================\n\n";
+
+	std::cout << "-----------COIN POUCH-----------\n\n";
+
+	std::cout << "Copper Coins: " << copperCoins << "\n";
+	std::cout << "Silver Coins: " << silverCoins << "\n";
+	std::cout << "Gold Coins: " << goldCoins << "\n\n";
+
+	std::cout << "---------- INVENTORY ----------\n\n";
+
+	std::cout << "Iron Ore: " << ironOre << "\n";
+	std::cout << "Wood: " << wood << "\n";
+	std::cout << "Hammer: " << hammer << "\n\n";
+
+	std::cout << "Thank you for your purchase!\n";
+	std::cout << "================================\n";
+
+
+
+
+
     return 0;
 }
