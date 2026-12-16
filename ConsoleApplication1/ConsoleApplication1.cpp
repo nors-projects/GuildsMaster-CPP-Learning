@@ -121,7 +121,7 @@ int main()
 
 	// Purchase Transaction
 
-	if (totalWealth >= ironOreTotalCost)
+	if (totalWealth >= ironOreTotalCost && purchaseQuantity > 0)
 	{
 		totalWealth = totalWealth - ironOreTotalCost;
 		ironOre = ironOre + purchaseQuantity;
@@ -149,6 +149,19 @@ int main()
 		std::cout << "Thank you for your purchase!\n";
 		std::cout << "================================\n";
     }
+
+	else if (purchaseQuantity <= 0)
+	{
+		std::cout << "================================\n";
+		std::cout << "        PURCHASE FAILED         \n";
+		std::cout << "================================\n\n";
+	
+	    std::cout << "Invalid purchase quantity!\n\n";
+
+		std::cout << "You must purchase at least 1 iron ore.\n\n";
+		std::cout << "Your wealth and inventory remain unchanged.\n";
+
+	}
 
 	else
 	{
