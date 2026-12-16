@@ -1,1 +1,178 @@
-# GuildsMaster_Lesson01
+# Guild's Master — C++ Game Development Project
+
+**Developer:** Norbert Szegedi (NorS)  
+**Status:** Active development — early console-based C++ prototype  
+**Portfolio target:** 20 January 2027
+
+## Project Overview
+
+Guild's Master is a medieval economic sandbox and management game designed to establish the programming foundations for a future 3D PC game with co-operative multiplayer.
+
+Players will begin as ordinary medieval workers, develop professional skills, trade resources, craft products, establish businesses and eventually become influential guild masters.
+
+The current prototype uses a text-based interface to focus on C++ fundamentals and gameplay logic before introducing graphics and more advanced systems. This repository documents my programming journey and forms part of my Games Programming admissions portfolio for SAE Institute.
+
+## Current Features
+
+- Interactive character name and age selection.
+- Character profession and guild rank.
+- Health, hunger and stamina attributes.
+- Experience and reputation variables.
+- Coin Pouch with copper, silver and gold denominations.
+- Centralised wealth management and automatic currency conversion.
+- Basic inventory containing iron ore, wood and a hammer.
+- Interactive blacksmith shop with purchase cost calculations.
+- Wealth deduction and inventory updates following purchases.
+
+### Currency System
+
+| Currency | Copper equivalent |
+|---|---:|
+| Copper | 1 |
+| Silver | 100 |
+| Gold | 10,000 |
+
+Total wealth is stored in copper equivalents as a single source of truth. Integer division and modulo calculate the displayed denominations.
+
+## Gameplay Example
+
+```text
+================================
+        GUILD'S MASTER
+================================
+Character: Ragnar
+Age: 25
+Profession: Blacksmith
+Guild Rank: Apprentice
+
+--------- PLAYER STATS ---------
+Health: 100
+Hunger: 20
+Stamina: 100
+
+--------- PROGRESSION ----------
+Experience: 0
+Reputation: 0
+
+----------- COIN POUCH ---------
+Copper Coins: 0
+Silver Coins: 2
+Gold Coins: 0
+
+---------- INVENTORY -----------
+Iron Ore: 5
+Wood: 10
+Hammer: 1
+```
+
+## Development Roadmap
+
+### Phase 1 — Programming Foundations
+
+- [x] GM-001 — Console output and game interface
+- [x] GM-002 — Integer variables and player statistics
+- [x] GM-003 — Strings and character identity
+- [x] GM-004 — Interactive character creation
+- [x] GM-005 — Arithmetic and purchase cost calculation
+- [x] GM-005.1 — Character attributes, progression and Coin Pouch
+
+### Phase 2 — Currency and Economy
+
+- [x] GM-006 — Purchase transactions and inventory updates
+- [x] GM-007 — Copper, silver and gold currency conversion (code review passed; final runtime testing pending)
+- [ ] GM-008 — Conditional statements and affordability checks
+- [ ] GM-009 — Logical operators and transaction validation
+- [ ] GM-010 — Selling resources
+- [ ] GM-011 — Boolean variables and equipment ownership
+- [ ] GM-012 — Basic crafting
+
+### Phase 3 — Core Gameplay
+
+- [ ] GM-013 — Gameplay loops
+- [ ] GM-014 — Interactive main menu
+- [ ] GM-015 — Functions and currency management
+- [ ] GM-016 — Function parameters and trading
+- [ ] GM-017 — Randomised resource gathering
+- [ ] GM-018 — Hunger and equipment durability
+
+### Phase 4 — Game Architecture
+
+- [ ] GM-019 — Arrays and resource management
+- [ ] GM-020 — Vectors and dynamic inventories
+- [ ] GM-021 — Structures and item management
+- [ ] GM-022 — Classes and object-oriented programming
+- [ ] GM-023 — Enumerations, professions and guild ranks
+- [ ] GM-024 — Experience and guild progression
+
+### Phase 5 — Simulation and Refinement
+
+- [ ] GM-025 — In-game calendar and time progression
+- [ ] GM-026 — Basic NPC decision-making
+- [ ] GM-027 — Supply and demand
+- [ ] GM-028 — Storage and capacity management
+- [ ] GM-029 — Input validation, debugging and testing
+- [ ] GM-030 — Save and load functionality
+
+The roadmap is a proposed learning plan, subject to progress and portfolio priorities.
+
+## Programming Concepts Practised
+
+| Concept | Application |
+|---|---|
+| Integers and strings | Player attributes and character identity |
+| Console input and output | Character creation and shop interface |
+| Arithmetic | Purchase pricing |
+| Variable reassignment | Game state updates |
+| Integer division and modulo | Currency conversion |
+| Execution order | Transaction processing |
+| Single source of truth | Centralised wealth management |
+| Refactoring | Expanding existing trading systems |
+
+## Getting Started
+
+1. Clone or download this repository.
+2. Open the C++ solution or project in Visual Studio Community 2026 with the Desktop development with C++ workload installed.
+3. Build the solution.
+4. Run using `Ctrl + F5`.
+5. Enter a single-word character name, numerical age and purchase quantity.
+
+## Known Limitations
+
+- Purchase affordability and negative quantity checks are not yet implemented.
+- Numerical input and character age are not yet validated.
+- Currency conversion logic is repeated and will later be refactored into functions.
+- Gameplay follows a linear execution sequence.
+- Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
+- Graphics and multiplayer are not implemented.
+
+## Long-Term Vision
+
+The planned PC game will expand into multiple professions and guilds, dynamic markets, custom crafting recipes, resource gathering, production chains, equipment durability, property ownership, construction, storage, business automation, intelligent NPCs, character ageing and succession, crime, rival guilds, horses, banking and co-operative multiplayer.
+
+A future graphical prototype using Unreal Engine is a proposed development direction. Existing gameplay logic will be adapted as appropriate rather than directly transferred without modification.
+
+## Technologies and Tools
+
+| Technology | Purpose |
+|---|---|
+| C++ | Core programming language |
+| Visual Studio Community 2026 | Development environment |
+| Git | Version control |
+| GitHub | Source code management and portfolio |
+| Windows | Development platform |
+
+## Development Methodology
+
+Each milestone introduces a programming concept applied to a practical gameplay mechanic. I implement, test, debug and document my work through Git commits. AI-assisted tutoring and code review support my learning, with the objective of independently understanding, explaining and maintaining my code.
+
+## SAE Games Programming Portfolio
+
+My immediate priority is to produce a stable, meaningful and well-documented C++ prototype to support my conditional offer for Games Programming at SAE Institute. The target submission date is 20 January 2027. Portfolio quality and genuine programming understanding take priority over implementing every planned feature.
+
+## About the Developer
+
+I am Norbert Szegedi (NorS), an aspiring game programmer interested in simulation games, artificial intelligence, economic systems and complex gameplay mechanics.
+
+**GitHub:** [nors-projects](https://github.com/nors-projects)
+
+*Building knowledge. Developing systems. Creating worlds.*
