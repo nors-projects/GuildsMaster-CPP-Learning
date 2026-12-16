@@ -3,7 +3,7 @@
 
 int main()
 {
-	//Character Identity
+	// Character Identity
 
 	std::string characterName = "";
 	std::string profession = "Blacksmith";
@@ -26,21 +26,29 @@ int main()
 
 	// Coin Pouch
 
-	int copperCoins = 200;
+	int totalWealth = 200;
+	int copperCoins = 0;
 	int silverCoins = 0;
 	int goldCoins = 0;
 
 
-	//Player Inventory
+	// Currency Conversion
+
+	goldCoins = totalWealth / 10000;
+	silverCoins = (totalWealth % 10000) / 100;
+	copperCoins = totalWealth % 100;
+
+
+	// Player Inventory
 
 	int ironOre = 5;
 	int wood = 10;
 	int hammer = 1;
 
 
-	//Shop Variables
+	// Shop Variables
 
-	//Iron Ore
+	// Iron Ore
 
 	int ironOrePrice = 10;
 	int purchaseQuantity = 0;
@@ -58,7 +66,7 @@ int main()
 	std::cin >> age;
 
 
-    //Game Interface
+    // Game Interface
 
 	std::cout << "================================\n";
 	std::cout << "        GUILD'S MASTER          \n";
@@ -97,13 +105,13 @@ int main()
 	std::cout << "================================\n";
 
 
-	//Blacksmith Shop
+	// Blacksmith Shop
 
 	std::cout << "================================\n";
 	std::cout << "        BLACKSMITH SHOP         \n";
 	std::cout << "================================\n\n";
 
-	std::cout << "Available copper coins: " << copperCoins << "\n";
+	std::cout << "Available copper coins: " << totalWealth << "\n";
 	std::cout << "Iron ore price: " << ironOrePrice << "\n\n";
 	std::cout << "How much iron ore would you like to buy?\n\n";
 	std::cin >> purchaseQuantity;
@@ -113,12 +121,16 @@ int main()
 
 	// Purchase Transaction
 
-	copperCoins = copperCoins - ironOreTotalCost;
+	totalWealth = totalWealth - ironOreTotalCost;
 	ironOre = ironOre + purchaseQuantity;
 
 	std::cout << "================================\n";
 	std::cout << "       PURCHASE COMPLETED       \n";
 	std::cout << "================================\n\n";
+
+	goldCoins = totalWealth / 10000;
+	silverCoins = (totalWealth % 10000) / 100;
+	copperCoins = totalWealth % 100;
 
 	std::cout << "-----------COIN POUCH-----------\n\n";
 
