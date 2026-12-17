@@ -48,11 +48,16 @@ int main()
 
 	// Shop Variables
 
+	int purchaseQuantity = 0;
+	int sellQuantity = 0;
+	
+	
 	// Iron Ore
 
 	int ironOrePrice = 10;
-	int purchaseQuantity = 0;
+	int ironOreSellPrice = 7;
 	int ironOreTotalCost = 0;
+	int ironOreTotalRevenue = 0;
 
 
 	// Character Creation
@@ -60,7 +65,7 @@ int main()
 	std::cout << "================================\n";
 	std::cout << "      CHARACTER CREATION        \n";
 	std::cout << "================================\n\n";
-	std::cout << "Enter your character name: \n";
+	std::cout << "Enter your character name: \n\n";
 	std::cin >> characterName;
 	std::cout << "Enter your age: \n\n";
 	std::cin >> age;
@@ -160,7 +165,6 @@ int main()
 
 		std::cout << "You must purchase at least 1 iron ore.\n\n";
 		std::cout << "Your wealth and inventory remain unchanged.\n";
-
 	}
 
 	else
@@ -175,7 +179,79 @@ int main()
 	}
 
 
+	// Blacksmith Shop - Selling
 
+	std::cout << "================================\n";
+	std::cout << "     BLACKSMITH - SELLING       \n";
+	std::cout << "================================\n\n";
+
+	std::cout << "Iron Ore in the inventory: " << ironOre << "\n";
+	std::cout << "Selling price: " << ironOreSellPrice << " copper per iron ore\n\n";
+
+	std::cout << "How much iron ore would you like to sell?\n\n";
+
+	std::cin >> sellQuantity;
+	ironOreTotalRevenue = ironOreSellPrice * sellQuantity;
+	std::cout << "Total revenue: " << ironOreTotalRevenue << " copper\n";
+
+
+	// Selling Transaction
+
+	if (ironOre >= sellQuantity && sellQuantity > 0)
+	{
+		totalWealth = totalWealth + ironOreTotalRevenue;
+		ironOre = ironOre - sellQuantity;
+
+		std::cout << "================================\n";
+		std::cout << "         SALE COMPLETED         \n";
+		std::cout << "================================\n\n";
+
+		goldCoins = totalWealth / 10000;
+		silverCoins = (totalWealth % 10000) / 100;
+		copperCoins = totalWealth % 100;
+
+		std::cout << "-----------COIN POUCH-----------\n\n";
+
+		std::cout << "Copper Coins: " << copperCoins << "\n";
+		std::cout << "Silver Coins: " << silverCoins << "\n";
+		std::cout << "Gold Coins: " << goldCoins << "\n\n";
+
+		std::cout << "---------- INVENTORY ----------\n\n";
+
+		std::cout << "Iron Ore: " << ironOre << "\n";
+		std::cout << "Wood: " << wood << "\n";
+		std::cout << "Hammer: " << hammer << "\n\n";
+
+		std::cout << "You sold: " << sellQuantity << "\n";
+		std::cout << "You get: " << ironOreTotalRevenue << "\n\n";
+
+		std::cout << "Thank you for trading!\n";
+		std::cout << "================================\n";
+	}
+
+	else if (sellQuantity <= 0)
+	{
+		std::cout << "================================\n";
+		std::cout << "          SALE FAILED           \n";
+		std::cout << "================================\n\n";
+
+		std::cout << "Invalid selling quantity!\n\n";
+
+		std::cout << "You must sell at least 1 iron ore.\n\n";
+
+		std::cout << "Your wealth and inventory remain unchanged.\n";
+	}
+
+	else
+	{
+		std::cout << "================================\n";
+		std::cout << "          SALE FAILED           \n";
+		std::cout << "================================\n\n";
+
+		std::cout << "You do not have enough iron ore!\n\n";
+
+		std::cout << "Your wealth and inventory remain unchanged.\n";
+	}
 
     return 0;
 }
