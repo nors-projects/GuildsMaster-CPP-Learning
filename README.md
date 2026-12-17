@@ -30,11 +30,6 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 
 ### Currency System
 
-- Transaction validation using logical operators.
-- Protection against negative and zero purchase quantities.
-- Separate error messages for invalid quantities and insufficient funds.
-- Multiple transaction outcomes using if, else if and else statements.
-
 | Currency | Copper equivalent |
 |---|---:|
 | Copper | 1 |
@@ -43,6 +38,21 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 
 Total wealth is stored in copper equivalents as a single source of truth. Integer division and modulo calculate the displayed denominations.
 
+### Two-Way Trading Economy
+
+- Transaction validation using logical operators.
+- Protection against negative and zero purchase quantities.
+- Separate error messages for invalid quantities and insufficient funds.
+- Multiple transaction outcomes using if, else if and else statements.
+- Resource purchasing and selling.
+- Independent buying and selling prices.
+- Sales revenue calculation.
+- Inventory availability validation.
+- Protection against negative and zero selling quantities.
+- Automatic wealth and inventory updates.
+- Currency recalculation after successful transactions.
+- Transaction confirmation and failure messages.
+  
 ## Gameplay Example
 
 ```text
@@ -74,6 +84,38 @@ Wood: 10
 Hammer: 1
 ```
 
+### Resource Selling Example
+
+The player sells three iron ore for seven copper each.
+
+```text
+================================
+         SALE COMPLETED
+================================
+
+-----------COIN POUCH-----------
+
+Copper Coins: 21
+Silver Coins: 2
+Gold Coins: 0
+
+---------- INVENTORY ----------
+
+Iron Ore: 2
+Wood: 10
+Hammer: 1
+
+You sold: 3
+You get: 21
+
+Thank you for trading!
+================================
+```
+
+The transaction increases the player's total wealth from
+200 to 221 copper while reducing the iron ore inventory
+from five to two.
+
 ## Development Roadmap
 
 ### Phase 1 — Programming Foundations
@@ -91,7 +133,7 @@ Hammer: 1
 - [x] GM-007 — Copper, silver and gold currency conversion
 - [x] GM-008 — Conditional statements and affordability checks
 - [x] GM-009 — Logical operators and transaction validation
-- [ ] GM-010 — Selling resources
+- [x] GM-010 — Selling resources
 - [ ] GM-011 — Boolean variables and equipment ownership
 - [ ] GM-012 — Basic crafting
 
@@ -129,18 +171,21 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Concept | Application |
 |---|---|
 | Integers and strings | Player attributes and character identity |
-| Console input and output | Character creation and shop interface |
-| Arithmetic | Purchase pricing |
-| Variable reassignment | Game state updates |
+| Console input and output | Character creation and trading interfaces |
+| Arithmetic | Purchase costs and sales revenue |
+| Variable reassignment | Dynamic game state updates |
 | Integer division and modulo | Currency conversion |
-| Execution order | Transaction processing |
+| Execution order | Updating wealth before currency conversion |
 | Single source of truth | Centralised wealth management |
-| Refactoring | Expanding existing trading systems |
-| Comparison operators | Purchase affordability checks |
+| Refactoring | Expanding existing gameplay systems |
+| Comparison operators | Affordability and inventory checks |
 | Conditional statements | Transaction decision-making |
 | Logical operators | Combining multiple transaction requirements |
-| Transaction validation | Preventing invalid purchases |
-| Boundary testing | Testing exact affordability and quantity limits |
+| Transaction validation | Preventing invalid purchases and sales |
+| Boundary testing | Testing exact limits, zero and negative quantities |
+| Economic transactions | Two-way purchasing and selling |
+| Shared variables | Connected wealth and inventory systems |
+| Inventory validation | Preventing sales of unavailable resources |
 
 ## Getting Started
 
@@ -148,20 +193,24 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 2. Open the C++ solution or project in Visual Studio Community 2026 with the Desktop development with C++ workload installed.
 3. Build the solution.
 4. Run using `Ctrl + F5`.
-5. Enter a single-word character name, numerical age and purchase quantity.
+5. Enter a single-word character name and numerical age.
+6. Enter the quantity of iron ore you wish to purchase.
+7. Enter the quantity of iron ore you wish to sell.
+8. Review the resulting transaction, wealth and inventory.
 
 ## Known Limitations
 
-- Non-numerical and decimal input are not yet properly validated.
+- Non-numerical and decimal inputs are not yet properly validated.
 - Extremely large numerical inputs may cause integer overflow.
-- Invalid purchase costs are displayed before transaction rejection.
 - Character age is not yet validated.
-- Selling resources is not yet implemented.
-- Currency conversion logic is repeated and will later be refactored into functions.
+- Potential purchase costs and sales revenue are displayed before transaction validation.
+- Buying and selling prices are currently fixed.
+- Purchasing and selling occur sequentially.
+- Repeated trading and interactive shop menus are not yet implemented.
+- Currency conversion logic is repeated rather than organised into reusable functions.
 - Gameplay follows a linear execution sequence.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
-- Graphics and multiplayer are not implemented.
-
+- Graphics and multiplayer are not yet implemented.
 ## Long-Term Vision
 
 The planned PC game will expand into multiple professions and guilds, dynamic markets, custom crafting recipes, resource gathering, production chains, equipment durability, property ownership, construction, storage, business automation, intelligent NPCs, character ageing and succession, crime, rival guilds, horses, banking and co-operative multiplayer.
