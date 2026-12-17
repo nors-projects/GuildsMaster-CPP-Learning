@@ -12,6 +12,16 @@ Players will begin as ordinary medieval workers, develop professional skills, tr
 
 The current prototype uses a text-based interface to focus on C++ fundamentals and gameplay logic before introducing graphics and more advanced systems. This repository documents my programming journey and forms part of my Games Programming admissions portfolio for SAE Institute.
 
+## Development Progress
+
+| Metric | Progress |
+|---|---|
+| Completed core milestones | 11/30 |
+| Curriculum completion | 36.67% |
+| Completed optional milestones | 1 |
+| Latest completed milestone | GM-011 |
+| Next milestone | GM-012 — Basic Crafting |
+
 ## Current Features
 
 - Interactive character name and age selection.
@@ -28,32 +38,7 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 - Purchase success and failure messages.
 - Wealth and inventory protection when funds are insufficient.
 
-### Currency System
-
-| Currency | Copper equivalent |
-|---|---:|
-| Copper | 1 |
-| Silver | 100 |
-| Gold | 10,000 |
-
-Total wealth is stored in copper equivalents as a single source of truth. Integer division and modulo calculate the displayed denominations.
-
-### Two-Way Trading Economy
-
-- Transaction validation using logical operators.
-- Protection against negative and zero purchase quantities.
-- Separate error messages for invalid quantities and insufficient funds.
-- Multiple transaction outcomes using if, else if and else statements.
-- Resource purchasing and selling.
-- Independent buying and selling prices.
-- Sales revenue calculation.
-- Inventory availability validation.
-- Protection against negative and zero selling quantities.
-- Automatic wealth and inventory updates.
-- Currency recalculation after successful transactions.
-- Transaction confirmation and failure messages.
-  
-## Gameplay Example
+  ## Gameplay Example
 
 ```text
 ================================
@@ -84,7 +69,32 @@ Wood: 10
 Hammer: 1
 ```
 
-### Resource Selling Example
+### Currency System
+
+| Currency | Copper equivalent |
+|---|---:|
+| Copper | 1 |
+| Silver | 100 |
+| Gold | 10,000 |
+
+Total wealth is stored in copper equivalents as a single source of truth. Integer division and modulo calculate the displayed denominations.
+
+### Two-Way Trading Economy
+
+- Transaction validation using logical operators.
+- Protection against negative and zero purchase quantities.
+- Separate error messages for invalid quantities and insufficient funds.
+- Multiple transaction outcomes using if, else if and else statements.
+- Resource purchasing and selling.
+- Independent buying and selling prices.
+- Sales revenue calculation.
+- Inventory availability validation.
+- Protection against negative and zero selling quantities.
+- Automatic wealth and inventory updates.
+- Currency recalculation after successful transactions.
+- Transaction confirmation and failure messages.
+
+  ### Resource Selling Example
 
 The player sells three iron ore for seven copper each.
 
@@ -116,6 +126,44 @@ The transaction increases the player's total wealth from
 200 to 221 copper while reducing the iron ore inventory
 from five to two.
 
+### Equipment Ownership and Crafting Availability
+
+- Boolean-based blacksmith equipment ownership system.
+- Hammer ownership linked directly to inventory quantity.
+- Individual ownership checks for hammer, anvil, furnace and tongs.
+- Player-friendly equipment ownership interface.
+- Crafting availability determined by required equipment.
+- Successfully verified through five runtime testing scenarios.
+
+  ### Equipment Ownership and Crafting Availability Example
+
+The prototype checks whether the player owns all the equipment required for blacksmithing.
+
+```text
+================================
+      BLACKSMITH EQUIPMENT
+================================
+
+Hammer: Owned
+Anvil: Not Owned
+Furnace: Not Owned
+Tongs: Not Owned
+
+================================
+     CRAFTING AVAILABILITY
+================================
+
+Crafting status: Unavailable
+
+You are missing essential equipment.
+
+================================
+```
+
+Crafting availability requires ownership of a hammer, anvil,
+furnace and tongs. The system has been successfully tested
+across five different equipment ownership scenarios.
+  
 ## Development Roadmap
 
 ### Phase 1 — Programming Foundations
@@ -134,7 +182,7 @@ from five to two.
 - [x] GM-008 — Conditional statements and affordability checks
 - [x] GM-009 — Logical operators and transaction validation
 - [x] GM-010 — Selling resources
-- [ ] GM-011 — Boolean variables and equipment ownership
+- [x] GM-011 — Boolean variables and equipment ownership
 - [ ] GM-012 — Basic crafting
 
 ### Phase 3 — Core Gameplay
@@ -186,6 +234,12 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Economic transactions | Two-way purchasing and selling |
 | Shared variables | Connected wealth and inventory systems |
 | Inventory validation | Preventing sales of unavailable resources |
+| Boolean variables | Blacksmith equipment ownership |
+| Boolean expressions | Inventory-based hammer ownership |
+| Independent conditional statements | Individual equipment status checks |
+| Logical AND operators | Combining crafting requirements |
+| DRY principle | Reducing unnecessary code duplication |
+| Scenario testing | Verifying equipment ownership combinations |
 
 ## Getting Started
 
@@ -197,6 +251,8 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 6. Enter the quantity of iron ore you wish to purchase.
 7. Enter the quantity of iron ore you wish to sell.
 8. Review the resulting transaction, wealth and inventory.
+9. Review the blacksmith equipment ownership interface.
+10. Check whether the character meets the equipment requirements for crafting.
 
 ## Known Limitations
 
@@ -211,6 +267,11 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 - Gameplay follows a linear execution sequence.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
 - Graphics and multiplayer are not yet implemented.
+- Equipment ownership is currently determined by predefined starting values.
+- Equipment purchasing is not yet implemented.
+- Actual crafting and resource consumption are not yet implemented.
+- Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
+  
 ## Long-Term Vision
 
 The planned PC game will expand into multiple professions and guilds, dynamic markets, custom crafting recipes, resource gathering, production chains, equipment durability, property ownership, construction, storage, business automation, intelligent NPCs, character ageing and succession, crime, rival guilds, horses, banking and co-operative multiplayer.
