@@ -14,13 +14,13 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 
 ## Development Progress
 
-| Metric | Progress |
+| Metric | Updated value |
 |---|---|
-| Completed core milestones | 11/30 |
-| Curriculum completion | 36.67% |
-| Completed optional milestones | 1 |
-| Latest completed milestone | GM-011 |
-| Next milestone | GM-012 — Basic Crafting |
+| Core lessons completed | 12/30 |
+| Optional lessons completed | 1 |
+| Development course progress | 40% |
+| Latest completed milestone | GM-012 — Basic Crafting |
+| Next milestone | GM-013 — While Loops |
 
 ## Current Features
 
@@ -30,7 +30,7 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 - Experience and reputation variables.
 - Coin Pouch with copper, silver and gold denominations.
 - Centralised wealth management and automatic currency conversion.
-- Basic inventory containing iron ore, wood and a hammer.
+- Basic inventory containing iron ore, wood, a hammer and iron swords.
 - Interactive blacksmith shop with purchase cost calculations.
 - Wealth deduction and inventory updates following purchases.
 - Purchase affordability checks using conditional statements.
@@ -67,6 +67,7 @@ Gold Coins: 0
 Iron Ore: 5
 Wood: 10
 Hammer: 1
+Iron Sword: 0
 ```
 
 ### Currency System
@@ -114,6 +115,7 @@ Gold Coins: 0
 Iron Ore: 2
 Wood: 10
 Hammer: 1
+Iron Sword: 0
 
 You sold: 3
 You get: 21
@@ -129,7 +131,7 @@ from five to two.
 ### Equipment Ownership and Crafting Availability
 
 - Boolean-based blacksmith equipment ownership system.
-- Hammer ownership linked directly to inventory quantity.
+- Hammer ownership derived from the initial inventory quantity
 - Individual ownership checks for hammer, anvil, furnace and tongs.
 - Player-friendly equipment ownership interface.
 - Crafting availability determined by required equipment.
@@ -163,6 +165,42 @@ You are missing essential equipment.
 Crafting availability requires ownership of a hammer, anvil,
 furnace and tongs. The system has been successfully tested
 across five different equipment ownership scenarios.
+
+### Crafting and Manufacturing System
+
+- Interactive iron sword crafting interface.
+- Quantity-based crafting recipes.
+- Dynamic material requirement calculations.
+- Equipment ownership validation.
+- Resource availability validation.
+- Raw material consumption.
+- Finished product manufacturing.
+- Inventory protection during failed crafting transactions.
+- Formatted success and failure messages.
+
+  ### Iron Sword Crafting Example
+
+Recipe per iron sword:
+- 3 Iron Ore
+- 2 Wood
+
+Required equipment:
+- Hammer
+- Anvil
+- Furnace
+- Tongs
+
+Example: Manufacturing two iron swords.
+
+| Resource | Before | After |
+|---|---:|---:|
+| Iron Ore | 6 | 0 |
+| Wood | 4 | 0 |
+| Hammer | 1 | 1 |
+| Iron Sword | 0 | 2 |
+
+Crafting is only successful when the player owns
+all required equipment and sufficient raw materials.
   
 ## Development Roadmap
 
@@ -183,7 +221,7 @@ across five different equipment ownership scenarios.
 - [x] GM-009 — Logical operators and transaction validation
 - [x] GM-010 — Selling resources
 - [x] GM-011 — Boolean variables and equipment ownership
-- [ ] GM-012 — Basic crafting
+- [x] GM-012 — Basic crafting
 
 ### Phase 3 — Core Gameplay
 
@@ -216,30 +254,130 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 
 ## Programming Concepts Practised
 
-| Concept | Application |
+| Concept | Application in Guild's Master |
 |---|---|
-| Integers and strings | Player attributes and character identity |
-| Console input and output | Character creation and trading interfaces |
-| Arithmetic | Purchase costs and sales revenue |
-| Variable reassignment | Dynamic game state updates |
-| Integer division and modulo | Currency conversion |
-| Execution order | Updating wealth before currency conversion |
-| Single source of truth | Centralised wealth management |
-| Refactoring | Expanding existing gameplay systems |
-| Comparison operators | Affordability and inventory checks |
-| Conditional statements | Transaction decision-making |
-| Logical operators | Combining multiple transaction requirements |
-| Transaction validation | Preventing invalid purchases and sales |
-| Boundary testing | Testing exact limits, zero and negative quantities |
-| Economic transactions | Two-way purchasing and selling |
-| Shared variables | Connected wealth and inventory systems |
-| Inventory validation | Preventing sales of unavailable resources |
+| Integer variables | Player statistics, currency and resource quantities |
+| String variables | Character name, profession and guild rank |
 | Boolean variables | Blacksmith equipment ownership |
-| Boolean expressions | Inventory-based hammer ownership |
-| Independent conditional statements | Individual equipment status checks |
-| Logical AND operators | Combining crafting requirements |
+| Variable initialisation | Establishing the player's starting game state |
+| Console input (std::cin) | Character creation, trading and crafting quantities |
+| Console output (std::cout) | Game interfaces, inventory and transaction messages |
+| Arithmetic operators | Purchase costs, sales revenue and crafting recipes |
+| Variable reassignment | Wealth updates, material consumption and product manufacturing |
+| Integer division | Gold and silver currency calculations |
+| Modulo operator | Calculating remaining currency denominations |
+| Comparison operators | Affordability, resource availability and quantity validation |
+| Conditional statements (if, else if, else) | Determining transaction and crafting outcomes |
+| Logical AND (&&) | Combining multiple transaction and crafting requirements |
+| Logical OR (OR operator) | Detecting missing essential equipment |
+| Logical NOT (!) | Checking equipment that the player does not own |
+| Compound conditional expressions | Validating complete manufacturing requirements |
+| Independent conditional statements | Displaying individual equipment ownership |
+| Execution order | Calculating requirements before processing transactions |
+| Single source of truth | Centralised wealth management in copper equivalents |
+| Input validation | Rejecting zero and negative transaction quantities |
+| Transaction validation | Preventing unaffordable purchases and invalid manufacturing |
+| Inventory management | Tracking raw materials, equipment and finished products |
+| Resource-based manufacturing | Converting iron ore and wood into iron swords |
+| Game state management | Maintaining consistent wealth and inventory values |
 | DRY principle | Reducing unnecessary code duplication |
-| Scenario testing | Verifying equipment ownership combinations |
+| Code organisation | Separating gameplay systems into commented sections |
+| Refactoring | Improving existing code structure and readability |
+| Runtime testing | Verifying gameplay mechanics through program execution |
+| Boundary value testing | Testing exact resource requirements and quantity limits |
+| Scenario testing | Verifying different equipment and resource combinations |
+| Debugging | Identifying and correcting programming errors |
+| Version control | Tracking development milestones through Git commits |
+| Technical documentation | Recording implemented mechanics, limitations and development progress |
+
+## Runtime Testing
+
+Runtime testing is performed throughout development to verify
+gameplay mechanics, identify errors and maintain consistent
+game state across different scenarios.
+
+### GM-009 — Purchase Transaction Validation
+
+| Test scenario | Result |
+|---|---|
+| Negative purchase quantity | Passed |
+| Zero purchase quantity | Passed |
+| Successful purchase | Passed |
+| Purchase using all available wealth | Passed |
+| Purchase exceeding available wealth | Passed |
+
+**Tests passed: 5/5**
+
+### GM-010 — Resource Selling
+
+| Test scenario | Result |
+|---|---|
+| Successful purchase followed by resource selling | Passed |
+| Selling the entire iron ore inventory | Passed |
+| Zero selling quantity | Passed |
+| Selling more resources than available | Passed |
+| Selling resources from the starting inventory | Passed |
+| Negative selling quantity | Passed |
+
+**Tests passed: 6/6**
+
+### GM-011 — Equipment Ownership
+
+| Test scenario | Result |
+|---|---|
+| Hammer owned, remaining equipment missing | Passed |
+| All required equipment owned | Passed |
+| Tongs missing | Passed |
+| Hammer missing | Passed |
+| No equipment owned | Passed |
+
+**Tests passed: 5/5**
+
+### GM-012 — Crafting and Manufacturing
+
+| Test scenario | Result |
+|---|---|
+| Successful manufacturing | Passed |
+| Insufficient iron ore | Passed |
+| Insufficient wood | Passed |
+| Missing essential equipment | Passed |
+| Zero crafting quantity | Passed |
+| Negative crafting quantity | Passed |
+| Exact material requirements | Passed |
+
+**Tests passed: 7/7**
+
+### Runtime Testing Summary
+
+| Milestone | System tested | Passed | Failed |
+|---|---|---:|---:|
+| GM-009 | Purchase validation | 5 | 0 |
+| GM-010 | Resource selling | 6 | 0 |
+| GM-011 | Equipment ownership | 5 | 0 |
+| GM-012 | Crafting and manufacturing | 7 | 0 |
+| **Total** | | **23** | **0** |
+
+**Final recorded test success rate: 100% (23/23)**
+
+### Testing Methodology
+
+- Manual runtime testing.
+- Positive and negative scenario testing.
+- Boundary value testing.
+- Resource availability testing.
+- Equipment ownership testing.
+- Transaction outcome verification.
+- Inventory and wealth verification.
+- Source-code inspection.
+
+Inventory protection during failed transactions was
+additionally verified through source-code inspection.
+
+These results represent the recorded successful test
+scenarios following implementation and debugging.
+They do not represent exhaustive software testing.
+
+Automated unit testing is not yet implemented.
 
 ## Getting Started
 
@@ -253,6 +391,13 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 8. Review the resulting transaction, wealth and inventory.
 9. Review the blacksmith equipment ownership interface.
 10. Check whether the character meets the equipment requirements for crafting.
+11. Enter the number of iron swords you wish to manufacture.
+12. Review the crafting result and material requirements.
+13. Review the updated inventory following successful crafting.
+
+Note: The default character does not own all required
+crafting equipment. Equipment ownership variables can be
+temporarily enabled in the source code for testing purposes.
 
 ## Known Limitations
 
@@ -269,7 +414,10 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 - Graphics and multiplayer are not yet implemented.
 - Equipment ownership is currently determined by predefined starting values.
 - Equipment purchasing is not yet implemented.
-- Actual crafting and resource consumption are not yet implemented.
+- Currently supports one crafting recipe: Iron Sword.
+- Crafting takes place instantly.
+- Negative material requirements are displayed before validation.
+- Crafting does not yet affect stamina, experience or equipment durability.
 - Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
   
 ## Long-Term Vision
