@@ -46,6 +46,14 @@ int main()
 	int hammer = 1;
 
 
+	// Equipment Ownership
+
+	bool hasHammer = hammer > 0;
+	bool hasAnvil = false;
+	bool hasFurnace = false;
+	bool hasTongs = false;
+
+
 	// Shop Variables
 
 	int purchaseQuantity = 0;
@@ -252,6 +260,75 @@ int main()
 
 		std::cout << "Your wealth and inventory remain unchanged.\n";
 	}
+
+
+	// Blacksmith Equipment Interface
+
+	std::cout << "================================\n";
+	std::cout << "      BLACKSMITH EQUIPMENT      \n";
+	std::cout << "================================\n\n";
+
+	std::cout << "Hammer: ";
+		if (hasHammer)
+	{
+		std::cout << "Owned\n";
+	}
+		else
+		{
+			std::cout << "Not Owned\n";
+		}
+	std::cout << "Anvil: "; 	
+		
+		if (hasAnvil)
+		{
+			std::cout << "Owned\n";
+		}
+		else
+		{
+			std::cout << "Not Owned\n";
+		}
+	std::cout << "Furnace: ";
+	    if (hasFurnace)
+	    {
+		std::cout << "Owned\n";
+	    }
+	    else
+	    {
+		std::cout << "Not Owned\n";
+	    }
+	std::cout << "Tongs: ";	
+	    if (hasTongs)
+	    {
+		std::cout << "Owned\n\n";
+	    }
+	    else
+	    {
+		std::cout << "Not Owned\n\n";
+	    }
+
+
+	// Crafting Availability
+
+		std::cout << "================================\n";
+		std::cout << "     CRAFTING AVAILABILITY      \n";
+		std::cout << "================================\n\n";
+
+	if (hasHammer && hasAnvil && hasFurnace && hasTongs)
+	{
+		std::cout << "Crafting status: Available\n\n";
+
+		std::cout << "You have all the required equipment.\n";
+		std::cout << "You are ready to start crafting!\n\n";
+	}
+
+	else
+	{
+		std::cout << "Crafting status: Unavailable\n\n";
+
+		std::cout << "You are missing essential equipment.\n\n";
+	}
+
+		std::cout << "================================\n\n";
 
     return 0;
 }
