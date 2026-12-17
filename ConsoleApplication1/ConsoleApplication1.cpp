@@ -44,6 +44,7 @@ int main()
 	int ironOre = 5;
 	int wood = 10;
 	int hammer = 1;
+	int ironSword = 0;
 
 
 	// Equipment Ownership
@@ -66,6 +67,15 @@ int main()
 	int ironOreSellPrice = 7;
 	int ironOreTotalCost = 0;
 	int ironOreTotalRevenue = 0;
+
+
+	// Crafting Variables
+
+	int ironOreRequired = 3;
+	int woodRequired = 2;
+	int craftQuantity = 0;
+	int totalIronOreRequired = 0;
+	int totalWoodRequired = 0;
 
 
 	// Character Creation
@@ -111,7 +121,8 @@ int main()
 
 	std::cout << "Iron Ore: " << ironOre << "\n";
 	std::cout << "Wood: " << wood << "\n";
-	std::cout << "Hammer: " << hammer << "\n\n";
+	std::cout << "Hammer: " << hammer << "\n";
+	std::cout << "Iron Sword: " << ironSword << "\n\n";
 
 	std::cout << "================================\n";
 	std::cout << "Your medieval adventure begins!\n";
@@ -157,8 +168,9 @@ int main()
 		
 		std::cout << "Iron Ore: " << ironOre << "\n";
 		std::cout << "Wood: " << wood << "\n";
-		std::cout << "Hammer: " << hammer << "\n\n";
-		
+		std::cout << "Hammer: " << hammer << "\n";
+		std::cout << "Iron Sword: " << ironSword << "\n\n";
+
 		std::cout << "Thank you for your purchase!\n";
 		std::cout << "================================\n";
     }
@@ -228,7 +240,8 @@ int main()
 
 		std::cout << "Iron Ore: " << ironOre << "\n";
 		std::cout << "Wood: " << wood << "\n";
-		std::cout << "Hammer: " << hammer << "\n\n";
+		std::cout << "Hammer: " << hammer << "\n";
+		std::cout << "Iron Sword: " << ironSword << "\n\n";
 
 		std::cout << "You sold: " << sellQuantity << "\n";
 		std::cout << "You get: " << ironOreTotalRevenue << "\n\n";
@@ -330,5 +343,86 @@ int main()
 
 		std::cout << "================================\n\n";
 
+		// Blacksmith Crafting Interface
+
+		std::cout << "================================\n";
+		std::cout << "      BLACKSMITH CRAFTING       \n";
+		std::cout << "================================\n\n";
+
+		std::cout << "Product: Iron Sword\n\n";
+
+		std::cout << "Recipe per Iron Sword:\n";
+		std::cout << "Iron Ore: " << ironOreRequired << "\n";
+		std::cout << "Wood: " << woodRequired << "\n\n";
+
+		std::cout << "Available materials:\n";
+		std::cout << "Iron Ore: " << ironOre << "\n";
+		std::cout << "Wood: " << wood << "\n\n";
+
+		std::cout << "How many iron swords would you like to craft?\n\n";
+		std::cin >> craftQuantity;
+		totalIronOreRequired = ironOreRequired * craftQuantity;
+		totalWoodRequired = woodRequired * craftQuantity;
+
+		std::cout << "Required Iron Ore: " << totalIronOreRequired << "\n";
+		std::cout << "Required Wood: " << totalWoodRequired << "\n\n";
+
+		// Crafting Validation
+
+		if (craftQuantity > 0 && ironOre >= totalIronOreRequired && wood >= totalWoodRequired && hasHammer && hasTongs && hasFurnace && hasAnvil)
+		{
+			ironOre = ironOre - totalIronOreRequired;
+			wood = wood - totalWoodRequired;
+			ironSword = ironSword + craftQuantity;
+			std::cout << "================================\n";
+			std::cout << "       CRAFTING COMPLETED       \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Iron swords manufactured: " << craftQuantity << "\n\n";
+
+			std::cout << "Materials consumed:\n";
+			std::cout << "Iron Ore: " << totalIronOreRequired << "\n";
+			std::cout << "Wood: " << totalWoodRequired << "\n\n";
+
+			std::cout << "---------- INVENTORY ----------\n\n";
+
+			std::cout << "Iron Ore: " << ironOre << "\n";
+			std::cout << "Wood: " << wood << "\n";
+			std::cout << "Hammer: " << hammer << "\n";
+			std::cout << "Iron Sword: " << ironSword << "\n\n";
+
+		}
+		else if (0 >= craftQuantity)
+		{
+			std::cout << "================================\n";
+			std::cout << "         CRAFTING FAILED        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Invalid crafting quantity!\n\n";
+
+			std::cout << "Your inventory remains unchanged.\n\n";
+		}
+		else if (!hasHammer || !hasTongs || !hasAnvil || !hasFurnace)
+		{
+			std::cout << "================================\n";
+			std::cout << "         CRAFTING FAILED        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "You are missing essential equipment!\n\n";
+
+			std::cout << "Your inventory remains unchanged.\n\n";
+		}
+		else
+		{
+			std::cout << "================================\n";
+			std::cout << "         CRAFTING FAILED        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "You do not have enough materials!\n\n";
+
+			std::cout << "Your inventory remains unchanged.\n\n";
+		}
+
+		std::cout << "================================\n\n";
     return 0;
 }
