@@ -418,7 +418,7 @@ game state across different scenarios.
 | GM-013 | While Loops and Continuous Gameplay | 6 | 0 |
 | **Total** | | **29** | **0** |
 
-**Final recorded test success rate: 100% (23/23)**
+**Final recorded test success rate: 100% (29/29)**
 
 ### Testing Methodology
 
