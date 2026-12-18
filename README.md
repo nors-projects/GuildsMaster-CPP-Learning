@@ -16,11 +16,11 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 
 | Metric | Updated value |
 |---|---|
-| Core lessons completed | 12/30 |
+| Core lessons completed | 13/30 |
 | Optional lessons completed | 1 |
-| Development course progress | 40% |
-| Latest completed milestone | GM-012 — Basic Crafting |
-| Next milestone | GM-013 — While Loops |
+| Development course progress | 43.3% |
+| Latest completed milestone | 	GM-013 — While Loops and Continuous Gameplay |
+| Next milestone | 	GM-014 — Switch Statements and Interactive Main Menu |
 
 ## Current Features
 
@@ -37,6 +37,13 @@ The current prototype uses a text-based interface to focus on C++ fundamentals a
 - Protection against unaffordable transactions.
 - Purchase success and failure messages.
 - Wealth and inventory protection when funds are insufficient.
+- Continuous gameplay using a persistent main gameplay loop.
+- Character identity preservation across gameplay iterations.
+- Persistent wealth, inventory and manufactured products during gameplay.
+- Interactive gameplay continuation and termination.
+- Nested input validation loops.
+- Numerical input failure detection.
+- Automatic currency synchronisation at the beginning of each gameplay iteration.
 
   ## Gameplay Example
 
@@ -201,6 +208,37 @@ Example: Manufacturing two iron swords.
 
 Crafting is only successful when the player owns
 all required equipment and sufficient raw materials.
+
+## Continuous Gameplay System
+
+Introduced in GM-013, the continuous gameplay system allows players
+to perform multiple trading and crafting activities without
+restarting the application.
+
+Character identity, wealth, inventory and manufactured products
+are preserved throughout the active gameplay session.
+
+### Gameplay Flow
+
+1. Character creation
+2. Player statistics and inventory display
+3. Resource purchasing
+4. Resource selling
+5. Equipment availability checks
+6. Product manufacturing
+7. Continue or exit selection
+
+Players can choose to continue their adventure or terminate
+the application.
+
+Invalid numerical continuation choices are rejected, allowing
+the player to enter another value without restarting gameplay.
+
+Basic input failure detection has also been implemented across
+all numerical input operations.
+
+Game state is currently stored in memory and is not preserved
+after the application closes.
   
 ## Development Roadmap
 
@@ -225,7 +263,7 @@ all required equipment and sufficient raw materials.
 
 ### Phase 3 — Core Gameplay
 
-- [ ] GM-013 — Gameplay loops
+- [x] GM-013 — Gameplay loops
 - [ ] GM-014 — Interactive main menu
 - [ ] GM-015 — Functions and currency management
 - [ ] GM-016 — Function parameters and trading
@@ -289,6 +327,15 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Debugging | Identifying and correcting programming errors |
 | Version control | Tracking development milestones through Git commits |
 | Technical documentation | Recording implemented mechanics, limitations and development progress |
+| While loops | Continuous gameplay execution |
+| Nested loops | Repeated player input validation |
+| Variable scope | Preserving game state across iterations |
+| Variable shadowing | Understanding local variable declarations |
+| Boolean reassignment | Gameplay continuation and termination |
+| Input stream failure detection | Detecting unsuccessful numerical input |
+| Game state synchronisation | Maintaining accurate currency displays |
+| Validation before processing | Checking input before calculations |
+| Controlled program termination | Safely ending the gameplay session |
 
 ## Runtime Testing
 
@@ -347,6 +394,19 @@ game state across different scenarios.
 
 **Tests passed: 7/7**
 
+### GM-013 — While Loops and Continuous Gameplay
+
+| Test scenario | Result |
+|---|---|
+| Immediate gameplay termination | Passed |
+| Wealth and inventory preservation | Passed |
+| Invalid numerical continuation choices | Passed |
+| Manufacturing state preservation | Passed |
+| Non-numerical continuation input | Passed |
+| Non-numerical input inside nested validation loop | Passed |
+
+**Tests passed: 6/6**
+
 ### Runtime Testing Summary
 
 | Milestone | System tested | Passed | Failed |
@@ -355,7 +415,8 @@ game state across different scenarios.
 | GM-010 | Resource selling | 6 | 0 |
 | GM-011 | Equipment ownership | 5 | 0 |
 | GM-012 | Crafting and manufacturing | 7 | 0 |
-| **Total** | | **23** | **0** |
+| GM-013 | While Loops and Continuous Gameplay | 6 | 0 |
+| **Total** | | **29** | **0** |
 
 **Final recorded test success rate: 100% (23/23)**
 
@@ -394,31 +455,40 @@ Automated unit testing is not yet implemented.
 11. Enter the number of iron swords you wish to manufacture.
 12. Review the crafting result and material requirements.
 13. Review the updated inventory following successful crafting.
-
+14. Choose whether to continue playing or exit the application.
+15. Continue trading and crafting while preserving your current
+    character, wealth and inventory.
+    
 Note: The default character does not own all required
 crafting equipment. Equipment ownership variables can be
 temporarily enabled in the source code for testing purposes.
 
 ## Known Limitations
 
-- Non-numerical and decimal inputs are not yet properly validated.
+- Basic numerical input failure detection is implemented, but invalid input currently terminates the application instead of allowing recovery.
+- Decimal inputs are not yet fully validated.
 - Extremely large numerical inputs may cause integer overflow.
-- Character age is not yet validated.
+- Character age is not yet validated against an acceptable age range.
 - Potential purchase costs and sales revenue are displayed before transaction validation.
 - Buying and selling prices are currently fixed.
-- Purchasing and selling occur sequentially.
-- Repeated trading and interactive shop menus are not yet implemented.
+- Purchasing, selling and crafting occur sequentially within each gameplay iteration.
+- Continuous gameplay is implemented, but interactive activity selection menus are not yet available.
+- Game state is preserved during the active gameplay session but is lost when the application closes.
+- Save and load functionality is not yet implemented.
 - Currency conversion logic is repeated rather than organised into reusable functions.
-- Gameplay follows a linear execution sequence.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
+- Character progression and guild rank advancement are not yet implemented.
 - Graphics and multiplayer are not yet implemented.
 - Equipment ownership is currently determined by predefined starting values.
 - Equipment purchasing is not yet implemented.
 - Currently supports one crafting recipe: Iron Sword.
 - Crafting takes place instantly.
-- Negative material requirements are displayed before validation.
+- Negative material requirements are displayed before crafting quantity validation.
 - Crafting does not yet affect stamina, experience or equipment durability.
 - Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
+- Resource gathering and production automation are not yet implemented.
+- Dynamic supply, demand and market pricing are not yet implemented.
+- Runtime testing is currently performed manually rather than through automated unit tests.
   
 ## Long-Term Vision
 
