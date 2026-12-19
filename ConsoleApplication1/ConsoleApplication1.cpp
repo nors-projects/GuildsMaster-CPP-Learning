@@ -74,7 +74,7 @@ int main()
 	// Gameplay Control
 
 	bool gameRunning = true;
-	int continueChoice = 0;
+	int menuChoice = 0;
 
 
 	// Character Creation
@@ -105,369 +105,24 @@ int main()
 		copperCoins = totalWealth % 100;
 
 
-		// Game Interface
+		// Main Menu Interface
 
 		std::cout << "================================\n";
 		std::cout << "        GUILD'S MASTER          \n";
 		std::cout << "================================\n\n";
-		std::cout << "Character: " << characterName << "\n";
-		std::cout << "Age: " << age << "\n";
-		std::cout << "Profession: " << profession << "\n";
-		std::cout << "Guild Rank: " << guildRank << "\n\n";
 
-		std::cout << "--------- PLAYER STATS ---------\n\n";
-
-		std::cout << "Health: " << health << "\n";
-		std::cout << "Hunger: " << hunger << "\n";
-		std::cout << "Stamina: " << stamina << "\n\n";
-
-		std::cout << "--------- PROGRESSION ----------\n\n";
-
-		std::cout << "Experience: " << experience << "\n";
-		std::cout << "Reputation: " << reputation << "\n\n";
-
-
-		std::cout << "-----------COIN POUCH-----------\n\n";
-
-		std::cout << "Copper Coins: " << copperCoins << "\n";
-		std::cout << "Silver Coins: " << silverCoins << "\n";
-		std::cout << "Gold Coins: " << goldCoins << "\n\n";
-
-		std::cout << "---------- INVENTORY ----------\n\n";
-
-		std::cout << "Iron Ore: " << ironOre << "\n";
-		std::cout << "Wood: " << wood << "\n";
-		std::cout << "Hammer: " << hammer << "\n";
-		std::cout << "Iron Sword: " << ironSword << "\n\n";
-
-		std::cout << "================================\n";
-		std::cout << "Your medieval adventure begins!\n";
-		std::cout << "================================\n";
-
-
-		// Blacksmith Shop
-
-		std::cout << "================================\n";
-		std::cout << "        BLACKSMITH SHOP         \n";
-		std::cout << "================================\n\n";
-
-		std::cout << "Available copper coins: " << totalWealth << "\n";
-		std::cout << "Iron ore price: " << ironOrePrice << "\n\n";
-		std::cout << "How much iron ore would you like to buy?\n\n";
-		std::cin >> purchaseQuantity;
-		if (std::cin.fail())
-		{
-			std::cout << "Invalid input. Closing the game.\n";
-			return 0;
-		}
-		ironOreTotalCost = ironOrePrice * purchaseQuantity;
-		std::cout << "Total cost: " << ironOreTotalCost << "\n\n";
-
-
-		// Purchase Transaction
-
-		if (totalWealth >= ironOreTotalCost && purchaseQuantity > 0)
-		{
-			totalWealth = totalWealth - ironOreTotalCost;
-			ironOre = ironOre + purchaseQuantity;
-
-			std::cout << "================================\n";
-			std::cout << "       PURCHASE COMPLETED       \n";
-			std::cout << "================================\n\n";
-
-			goldCoins = totalWealth / 10000;
-			silverCoins = (totalWealth % 10000) / 100;
-			copperCoins = totalWealth % 100;
-
-			std::cout << "-----------COIN POUCH-----------\n\n";
-
-			std::cout << "Copper Coins: " << copperCoins << "\n";
-			std::cout << "Silver Coins: " << silverCoins << "\n";
-			std::cout << "Gold Coins: " << goldCoins << "\n\n";
-
-			std::cout << "---------- INVENTORY ----------\n\n";
-
-			std::cout << "Iron Ore: " << ironOre << "\n";
-			std::cout << "Wood: " << wood << "\n";
-			std::cout << "Hammer: " << hammer << "\n";
-			std::cout << "Iron Sword: " << ironSword << "\n\n";
-
-			std::cout << "Thank you for your purchase!\n";
-			std::cout << "================================\n";
-		}
-
-		else if (purchaseQuantity <= 0)
-		{
-			std::cout << "================================\n";
-			std::cout << "        PURCHASE FAILED         \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "Invalid purchase quantity!\n\n";
-
-			std::cout << "You must purchase at least 1 iron ore.\n\n";
-			std::cout << "Your wealth and inventory remain unchanged.\n";
-		}
-
-		else
-		{
-			std::cout << "================================\n";
-			std::cout << "        PURCHASE FAILED         \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "You do not have enough coins!\n\n";
-
-			std::cout << "Your wealth and inventory remain unchanged.\n";
-		}
-
-
-		// Blacksmith Shop - Selling
-
-		std::cout << "================================\n";
-		std::cout << "     BLACKSMITH - SELLING       \n";
-		std::cout << "================================\n\n";
-
-		std::cout << "Iron Ore in the inventory: " << ironOre << "\n";
-		std::cout << "Selling price: " << ironOreSellPrice << " copper per iron ore\n\n";
-
-		std::cout << "How much iron ore would you like to sell?\n\n";
-
-		std::cin >> sellQuantity;
-		if (std::cin.fail())
-		{
-			std::cout << "Invalid input. Closing the game.\n";
-			return 0;
-		}
-		ironOreTotalRevenue = ironOreSellPrice * sellQuantity;
-		std::cout << "Total revenue: " << ironOreTotalRevenue << " copper\n";
-
-
-		// Selling Transaction
-
-		if (ironOre >= sellQuantity && sellQuantity > 0)
-		{
-			totalWealth = totalWealth + ironOreTotalRevenue;
-			ironOre = ironOre - sellQuantity;
-
-			std::cout << "================================\n";
-			std::cout << "         SALE COMPLETED         \n";
-			std::cout << "================================\n\n";
-
-			goldCoins = totalWealth / 10000;
-			silverCoins = (totalWealth % 10000) / 100;
-			copperCoins = totalWealth % 100;
-
-			std::cout << "-----------COIN POUCH-----------\n\n";
-
-			std::cout << "Copper Coins: " << copperCoins << "\n";
-			std::cout << "Silver Coins: " << silverCoins << "\n";
-			std::cout << "Gold Coins: " << goldCoins << "\n\n";
-
-			std::cout << "---------- INVENTORY ----------\n\n";
-
-			std::cout << "Iron Ore: " << ironOre << "\n";
-			std::cout << "Wood: " << wood << "\n";
-			std::cout << "Hammer: " << hammer << "\n";
-			std::cout << "Iron Sword: " << ironSword << "\n\n";
-
-			std::cout << "You sold: " << sellQuantity << "\n";
-			std::cout << "You get: " << ironOreTotalRevenue << "\n\n";
-
-			std::cout << "Thank you for trading!\n";
-			std::cout << "================================\n";
-		}
-
-		else if (sellQuantity <= 0)
-		{
-			std::cout << "================================\n";
-			std::cout << "          SALE FAILED           \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "Invalid selling quantity!\n\n";
-
-			std::cout << "You must sell at least 1 iron ore.\n\n";
-
-			std::cout << "Your wealth and inventory remain unchanged.\n";
-		}
-
-		else
-		{
-			std::cout << "================================\n";
-			std::cout << "          SALE FAILED           \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "You do not have enough iron ore!\n\n";
-
-			std::cout << "Your wealth and inventory remain unchanged.\n";
-		}
-
-
-		// Blacksmith Equipment Interface
-
-		std::cout << "================================\n";
-		std::cout << "      BLACKSMITH EQUIPMENT      \n";
-		std::cout << "================================\n\n";
-
-		std::cout << "Hammer: ";
-		if (hasHammer)
-		{
-			std::cout << "Owned\n";
-		}
-		else
-		{
-			std::cout << "Not Owned\n";
-		}
-		std::cout << "Anvil: ";
-
-		if (hasAnvil)
-		{
-			std::cout << "Owned\n";
-		}
-		else
-		{
-			std::cout << "Not Owned\n";
-		}
-		std::cout << "Furnace: ";
-		if (hasFurnace)
-		{
-			std::cout << "Owned\n";
-		}
-		else
-		{
-			std::cout << "Not Owned\n";
-		}
-		std::cout << "Tongs: ";
-		if (hasTongs)
-		{
-			std::cout << "Owned\n\n";
-		}
-		else
-		{
-			std::cout << "Not Owned\n\n";
-		}
-
-
-		// Crafting Availability
-
-		std::cout << "================================\n";
-		std::cout << "     CRAFTING AVAILABILITY      \n";
-		std::cout << "================================\n\n";
-
-		if (hasHammer && hasAnvil && hasFurnace && hasTongs)
-		{
-			std::cout << "Crafting status: Available\n\n";
-
-			std::cout << "You have all the required equipment.\n";
-			std::cout << "You are ready to start crafting!\n\n";
-		}
-
-		else
-		{
-			std::cout << "Crafting status: Unavailable\n\n";
-
-			std::cout << "You are missing essential equipment.\n\n";
-		}
+		std::cout << "1. Buy Resources\n";
+		std::cout << "2. Sell Resources\n";
+		std::cout << "3. View Inventory\n";
+		std::cout << "4. View Equipment\n";
+		std::cout << "5. Craft Products\n";
+		std::cout << "6. View Character\n";
+		std::cout << "7. Exit Game\n\n";
 
 		std::cout << "================================\n\n";
 
-		// Blacksmith Crafting Interface
-
-		std::cout << "================================\n";
-		std::cout << "      BLACKSMITH CRAFTING       \n";
-		std::cout << "================================\n\n";
-
-		std::cout << "Product: Iron Sword\n\n";
-
-		std::cout << "Recipe per Iron Sword:\n";
-		std::cout << "Iron Ore: " << ironOreRequired << "\n";
-		std::cout << "Wood: " << woodRequired << "\n\n";
-
-		std::cout << "Available materials:\n";
-		std::cout << "Iron Ore: " << ironOre << "\n";
-		std::cout << "Wood: " << wood << "\n\n";
-
-		std::cout << "How many iron swords would you like to craft?\n\n";
-		std::cin >> craftQuantity;
-		if (std::cin.fail())
-		{
-			std::cout << "Invalid input. Closing the game.\n";
-			return 0;
-		}
-		totalIronOreRequired = ironOreRequired * craftQuantity;
-		totalWoodRequired = woodRequired * craftQuantity;
-
-		std::cout << "Required Iron Ore: " << totalIronOreRequired << "\n";
-		std::cout << "Required Wood: " << totalWoodRequired << "\n\n";
-
-		// Crafting Validation
-
-		if (craftQuantity > 0 && ironOre >= totalIronOreRequired && wood >= totalWoodRequired && hasHammer && hasTongs && hasFurnace && hasAnvil)
-		{
-			ironOre = ironOre - totalIronOreRequired;
-			wood = wood - totalWoodRequired;
-			ironSword = ironSword + craftQuantity;
-			std::cout << "================================\n";
-			std::cout << "       CRAFTING COMPLETED       \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "Iron swords manufactured: " << craftQuantity << "\n\n";
-
-			std::cout << "Materials consumed:\n";
-			std::cout << "Iron Ore: " << totalIronOreRequired << "\n";
-			std::cout << "Wood: " << totalWoodRequired << "\n\n";
-
-			std::cout << "---------- INVENTORY ----------\n\n";
-
-			std::cout << "Iron Ore: " << ironOre << "\n";
-			std::cout << "Wood: " << wood << "\n";
-			std::cout << "Hammer: " << hammer << "\n";
-			std::cout << "Iron Sword: " << ironSword << "\n\n";
-
-		}
-		else if (0 >= craftQuantity)
-		{
-			std::cout << "================================\n";
-			std::cout << "         CRAFTING FAILED        \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "Invalid crafting quantity!\n\n";
-
-			std::cout << "Your inventory remains unchanged.\n\n";
-		}
-		else if (!hasHammer || !hasTongs || !hasAnvil || !hasFurnace)
-		{
-			std::cout << "================================\n";
-			std::cout << "         CRAFTING FAILED        \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "You are missing essential equipment!\n\n";
-
-			std::cout << "Your inventory remains unchanged.\n\n";
-		}
-		else
-		{
-			std::cout << "================================\n";
-			std::cout << "         CRAFTING FAILED        \n";
-			std::cout << "================================\n\n";
-
-			std::cout << "You do not have enough materials!\n\n";
-
-			std::cout << "Your inventory remains unchanged.\n\n";
-		}
-
-		std::cout << "================================\n\n";
-
-
-		// Gameplay Continuation Interface
-
-		std::cout << "================================\n";
-		std::cout << "        CONTINUE PLAYING        \n";
-		std::cout << "================================\n\n";
-
-		std::cout << "1. Continue your adventure\n";
-		std::cout << "2. Exit Guild's Master\n\n";
-
-		std::cout << "Enter your choice:\n\n";
-		std::cin >> continueChoice;
+		std::cout << "Enter your choice:\n";
+		std::cin >> menuChoice;
 
 		if (std::cin.fail())
 		{
@@ -475,43 +130,386 @@ int main()
 			return 0;
 		}
 
-		// Gameplay Choice Validation
 
-		while (continueChoice < 1 || continueChoice > 2)
+		// Main Menu Selection
+
+		switch (menuChoice)
 		{
-			std::cout << "Invalid choice!\n";
-			std::cout << "Please select 1 or 2.\n\n";
+		case 1:
+			// Blacksmith Shop
 
-			std::cout << "Please choose again!\n";
-			std::cin >> continueChoice;
+			std::cout << "================================\n";
+			std::cout << "        BLACKSMITH SHOP         \n";
+			std::cout << "================================\n\n";
 
+			std::cout << "Available copper coins: " << totalWealth << "\n";
+			std::cout << "Iron ore price: " << ironOrePrice << "\n\n";
+			std::cout << "How much iron ore would you like to buy?\n\n";
+			std::cin >> purchaseQuantity;
 			if (std::cin.fail())
 			{
 				std::cout << "Invalid input. Closing the game.\n";
 				return 0;
 			}
-		}
+			ironOreTotalCost = ironOrePrice * purchaseQuantity;
+			std::cout << "Total cost: " << ironOreTotalCost << "\n\n";
 
 
-		// Gameplay Continuation Logic
+			// Purchase Transaction
 
-		if (continueChoice == 1)
-		{
-			gameRunning = true;
-			std::cout << "Your medieval adventure continues!\n";
-		}
+			if (totalWealth >= ironOreTotalCost && purchaseQuantity > 0)
+			{
+				totalWealth = totalWealth - ironOreTotalCost;
+				ironOre = ironOre + purchaseQuantity;
 
-		else if (continueChoice == 2)
-		{
+				std::cout << "================================\n";
+				std::cout << "       PURCHASE COMPLETED       \n";
+				std::cout << "================================\n\n";
+
+				goldCoins = totalWealth / 10000;
+				silverCoins = (totalWealth % 10000) / 100;
+				copperCoins = totalWealth % 100;
+
+				std::cout << "-----------COIN POUCH-----------\n\n";
+
+				std::cout << "Copper Coins: " << copperCoins << "\n";
+				std::cout << "Silver Coins: " << silverCoins << "\n";
+				std::cout << "Gold Coins: " << goldCoins << "\n\n";
+
+				std::cout << "---------- INVENTORY ----------\n\n";
+
+				std::cout << "Iron Ore: " << ironOre << "\n";
+				std::cout << "Wood: " << wood << "\n";
+				std::cout << "Hammer: " << hammer << "\n";
+				std::cout << "Iron Sword: " << ironSword << "\n\n";
+
+				std::cout << "Thank you for your purchase!\n";
+				std::cout << "================================\n";
+			}
+
+			else if (purchaseQuantity <= 0)
+			{
+				std::cout << "================================\n";
+				std::cout << "        PURCHASE FAILED         \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "Invalid purchase quantity!\n\n";
+
+				std::cout << "You must purchase at least 1 iron ore.\n\n";
+				std::cout << "Your wealth and inventory remain unchanged.\n";
+			}
+
+			else
+			{
+				std::cout << "================================\n";
+				std::cout << "        PURCHASE FAILED         \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You do not have enough coins!\n\n";
+
+				std::cout << "Your wealth and inventory remain unchanged.\n";
+			}
+			break;
+
+		case 2:
+			// Blacksmith Shop - Selling
+
+			std::cout << "================================\n";
+			std::cout << "     BLACKSMITH - SELLING       \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Iron Ore in the inventory: " << ironOre << "\n";
+			std::cout << "Selling price: " << ironOreSellPrice << " copper per iron ore\n\n";
+
+			std::cout << "How much iron ore would you like to sell?\n\n";
+
+			std::cin >> sellQuantity;
+			if (std::cin.fail())
+			{
+				std::cout << "Invalid input. Closing the game.\n";
+				return 0;
+			}
+			ironOreTotalRevenue = ironOreSellPrice * sellQuantity;
+			std::cout << "Total revenue: " << ironOreTotalRevenue << " copper\n";
+
+
+			// Selling Transaction
+
+			if (ironOre >= sellQuantity && sellQuantity > 0)
+			{
+				totalWealth = totalWealth + ironOreTotalRevenue;
+				ironOre = ironOre - sellQuantity;
+
+				std::cout << "================================\n";
+				std::cout << "         SALE COMPLETED         \n";
+				std::cout << "================================\n\n";
+
+				goldCoins = totalWealth / 10000;
+				silverCoins = (totalWealth % 10000) / 100;
+				copperCoins = totalWealth % 100;
+
+				std::cout << "-----------COIN POUCH-----------\n\n";
+
+				std::cout << "Copper Coins: " << copperCoins << "\n";
+				std::cout << "Silver Coins: " << silverCoins << "\n";
+				std::cout << "Gold Coins: " << goldCoins << "\n\n";
+
+				std::cout << "---------- INVENTORY ----------\n\n";
+
+				std::cout << "Iron Ore: " << ironOre << "\n";
+				std::cout << "Wood: " << wood << "\n";
+				std::cout << "Hammer: " << hammer << "\n";
+				std::cout << "Iron Sword: " << ironSword << "\n\n";
+
+				std::cout << "You sold: " << sellQuantity << "\n";
+				std::cout << "You get: " << ironOreTotalRevenue << "\n\n";
+
+				std::cout << "Thank you for trading!\n";
+				std::cout << "================================\n";
+			}
+
+			else if (sellQuantity <= 0)
+			{
+				std::cout << "================================\n";
+				std::cout << "          SALE FAILED           \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "Invalid selling quantity!\n\n";
+
+				std::cout << "You must sell at least 1 iron ore.\n\n";
+
+				std::cout << "Your wealth and inventory remain unchanged.\n";
+			}
+
+			else
+			{
+				std::cout << "================================\n";
+				std::cout << "          SALE FAILED           \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You do not have enough iron ore!\n\n";
+
+				std::cout << "Your wealth and inventory remain unchanged.\n";
+			}
+			break;
+
+		case 3:
+			// Player Inventory Interface
+			std::cout << "================================\n";
+			std::cout << "        PLAYER INVENTORY        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Iron Ore: " << ironOre << "\n";
+			std::cout << "Wood: " << wood << "\n";
+			std::cout << "Hammer: " << hammer << "\n";
+			std::cout << "Iron Sword: " << ironSword << "\n\n";
+
+			std::cout << "================================\n";
+			break;
+
+		case 4:
+			// Blacksmith Equipment Interface
+
+			std::cout << "================================\n";
+			std::cout << "      BLACKSMITH EQUIPMENT      \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Hammer: ";
+			if (hasHammer)
+			{
+				std::cout << "Owned\n";
+			}
+			else
+			{
+				std::cout << "Not Owned\n";
+			}
+			std::cout << "Anvil: ";
+
+			if (hasAnvil)
+			{
+				std::cout << "Owned\n";
+			}
+			else
+			{
+				std::cout << "Not Owned\n";
+			}
+			std::cout << "Furnace: ";
+			if (hasFurnace)
+			{
+				std::cout << "Owned\n";
+			}
+			else
+			{
+				std::cout << "Not Owned\n";
+			}
+			std::cout << "Tongs: ";
+			if (hasTongs)
+			{
+				std::cout << "Owned\n\n";
+			}
+			else
+			{
+				std::cout << "Not Owned\n\n";
+			}
+
+
+			// Crafting Availability
+
+			std::cout << "-------- CRAFTING STATUS -------\n\n";
+
+			if (hasHammer && hasAnvil && hasFurnace && hasTongs)
+			{
+				std::cout << "Crafting status: Available\n\n";
+
+				std::cout << "You have all the required equipment.\n";
+				std::cout << "You are ready to start crafting!\n\n";
+			}
+
+			else
+			{
+				std::cout << "Crafting status: Unavailable\n\n";
+
+				std::cout << "You are missing essential equipment.\n\n";
+			}
+			break;
+
+		case 5:
+			// Blacksmith Crafting Interface
+
+			std::cout << "================================\n";
+			std::cout << "      BLACKSMITH CRAFTING       \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Product: Iron Sword\n\n";
+
+			std::cout << "Recipe per Iron Sword:\n";
+			std::cout << "Iron Ore: " << ironOreRequired << "\n";
+			std::cout << "Wood: " << woodRequired << "\n\n";
+
+			std::cout << "Available materials:\n";
+			std::cout << "Iron Ore: " << ironOre << "\n";
+			std::cout << "Wood: " << wood << "\n\n";
+
+			std::cout << "How many iron swords would you like to craft?\n\n";
+			std::cin >> craftQuantity;
+			if (std::cin.fail())
+			{
+				std::cout << "Invalid input. Closing the game.\n";
+				return 0;
+			}
+			totalIronOreRequired = ironOreRequired * craftQuantity;
+			totalWoodRequired = woodRequired * craftQuantity;
+
+			std::cout << "Required Iron Ore: " << totalIronOreRequired << "\n";
+			std::cout << "Required Wood: " << totalWoodRequired << "\n\n";
+
+			// Crafting Validation
+
+			if (craftQuantity > 0 && ironOre >= totalIronOreRequired && wood >= totalWoodRequired && hasHammer && hasTongs && hasFurnace && hasAnvil)
+			{
+				ironOre = ironOre - totalIronOreRequired;
+				wood = wood - totalWoodRequired;
+				ironSword = ironSword + craftQuantity;
+				std::cout << "================================\n";
+				std::cout << "       CRAFTING COMPLETED       \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "Iron swords manufactured: " << craftQuantity << "\n\n";
+
+				std::cout << "Materials consumed:\n";
+				std::cout << "Iron Ore: " << totalIronOreRequired << "\n";
+				std::cout << "Wood: " << totalWoodRequired << "\n\n";
+
+				std::cout << "---------- INVENTORY ----------\n\n";
+
+				std::cout << "Iron Ore: " << ironOre << "\n";
+				std::cout << "Wood: " << wood << "\n";
+				std::cout << "Hammer: " << hammer << "\n";
+				std::cout << "Iron Sword: " << ironSword << "\n\n";
+
+			}
+			else if (0 >= craftQuantity)
+			{
+				std::cout << "================================\n";
+				std::cout << "         CRAFTING FAILED        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "Invalid crafting quantity!\n\n";
+
+				std::cout << "Your inventory remains unchanged.\n\n";
+			}
+			else if (!hasHammer || !hasTongs || !hasAnvil || !hasFurnace)
+			{
+				std::cout << "================================\n";
+				std::cout << "         CRAFTING FAILED        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You are missing essential equipment!\n\n";
+
+				std::cout << "Your inventory remains unchanged.\n\n";
+			}
+			else
+			{
+				std::cout << "================================\n";
+				std::cout << "         CRAFTING FAILED        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You do not have enough materials!\n\n";
+
+				std::cout << "Your inventory remains unchanged.\n\n";
+			}
+
+			std::cout << "================================\n\n";
+			break;
+
+		case 6:
+			// Character Summary Interface
+
+			std::cout << "------ CHARACTER SUMMARY -------\n\n";
+
+			std::cout << "Character: " << characterName << "\n";
+			std::cout << "Age: " << age << "\n";
+			std::cout << "Profession: " << profession << "\n";
+			std::cout << "Guild Rank: " << guildRank << "\n\n";
+
+			std::cout << "--------- PLAYER STATS ---------\n\n";
+
+			std::cout << "Health: " << health << "\n";
+			std::cout << "Hunger: " << hunger << "\n";
+			std::cout << "Stamina: " << stamina << "\n\n";
+
+			std::cout << "--------- PROGRESSION ----------\n\n";
+
+			std::cout << "Experience: " << experience << "\n";
+			std::cout << "Reputation: " << reputation << "\n\n";
+
+
+			std::cout << "-----------COIN POUCH-----------\n\n";
+
+			std::cout << "Copper Coins: " << copperCoins << "\n";
+			std::cout << "Silver Coins: " << silverCoins << "\n";
+			std::cout << "Gold Coins: " << goldCoins << "\n\n";
+
+			std::cout << "================================\n";
+			break;
+
+		case 7:
 			gameRunning = false;
+
 			std::cout << "================================\n";
 			std::cout << "      THANK YOU FOR PLAYING     \n";
 			std::cout << "================================\n\n";
 
-			std::cout << "Your adventure ends here.\n";
-			std::cout << "Thank you for playing Guild's Master!\n\n";
-		}
+			std::cout << "Your medieval adventure ends here.\n\n";
 
+			std::cout << "================================\n";
+			break;
+
+		default:
+			std::cout << "Invalid menu selection!\n";
+			std::cout << "Please select a number between 1 and 7.\n";
+			break;
+		}
 	}
 
 	return 0;
