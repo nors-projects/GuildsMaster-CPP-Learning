@@ -47,6 +47,29 @@ int calculateCopper(int totalWealth)
 	return (totalWealth % 100);
 }
 
+
+// Trading Mechanics Function
+
+int calculatePurchaseCost(int price, int quantity)
+{
+	return (price * quantity);
+}
+
+int calculateSaleRevenue(int price, int quantity)
+{
+	return (price * quantity);
+}
+
+bool canPurchase(int wealth, int cost, int quantity)
+{
+	return wealth >= cost && quantity > 0;
+}
+
+bool canSell(int availableQuantity, int quantity)
+{
+	return availableQuantity >= quantity && quantity > 0;
+}
+
 int main()
 {
 	// Character Identity
@@ -184,13 +207,13 @@ int main()
 				std::cout << "Invalid input. Closing the game.\n";
 				return 0;
 			}
-			ironOreTotalCost = ironOrePrice * purchaseQuantity;
+			ironOreTotalCost = calculatePurchaseCost(ironOrePrice, purchaseQuantity);
 			std::cout << "Total cost: " << ironOreTotalCost << "\n\n";
 
 
 			// Purchase Transaction
 
-			if (totalWealth >= ironOreTotalCost && purchaseQuantity > 0)
+			if (canPurchase(totalWealth, ironOreTotalCost, purchaseQuantity))
 			{
 				totalWealth = totalWealth - ironOreTotalCost;
 				ironOre = ironOre + purchaseQuantity;
@@ -262,13 +285,13 @@ int main()
 				std::cout << "Invalid input. Closing the game.\n";
 				return 0;
 			}
-			ironOreTotalRevenue = ironOreSellPrice * sellQuantity;
+			ironOreTotalRevenue = calculateSaleRevenue(ironOreSellPrice, sellQuantity);
 			std::cout << "Total revenue: " << ironOreTotalRevenue << " copper\n";
 
 
 			// Selling Transaction
 
-			if (ironOre >= sellQuantity && sellQuantity > 0)
+			if (canSell(ironOre, sellQuantity))
 			{
 				totalWealth = totalWealth + ironOreTotalRevenue;
 				ironOre = ironOre - sellQuantity;
