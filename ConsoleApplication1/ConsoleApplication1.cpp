@@ -1,6 +1,52 @@
 #include <iostream>
 #include <string>
 
+
+// Main Menu Function
+
+void displayMainMenu()
+{
+	std::cout << "================================\n";
+	std::cout << "        GUILD'S MASTER          \n";
+	std::cout << "================================\n\n";
+
+	std::cout << "1. Buy Resources\n";
+	std::cout << "2. Sell Resources\n";
+	std::cout << "3. View Inventory\n";
+	std::cout << "4. View Equipment\n";
+	std::cout << "5. Craft Products\n";
+	std::cout << "6. View Character\n";
+	std::cout << "7. Exit Game\n\n";
+
+	std::cout << "================================\n\n";
+
+	std::cout << "Enter your choice:\n";
+}
+
+
+// Gold Currency Function
+
+int calculateGold(int totalWealth)
+{
+	return totalWealth / 10000;
+}
+
+
+// Silver Currency Function
+
+int calculateSilver(int totalWealth)
+{
+	return (totalWealth % 10000) / 100;
+}
+
+
+// Copper Currency Function
+
+int calculateCopper(int totalWealth)
+{
+	return (totalWealth % 100);
+}
+
 int main()
 {
 	// Character Identity
@@ -100,28 +146,15 @@ int main()
 	{
 		// Currency Conversion
 
-		goldCoins = totalWealth / 10000;
-		silverCoins = (totalWealth % 10000) / 100;
-		copperCoins = totalWealth % 100;
+		goldCoins = calculateGold(totalWealth);
+		silverCoins = calculateSilver(totalWealth);
+		copperCoins = calculateCopper(totalWealth);
 
 
 		// Main Menu Interface
 
-		std::cout << "================================\n";
-		std::cout << "        GUILD'S MASTER          \n";
-		std::cout << "================================\n\n";
+		displayMainMenu();
 
-		std::cout << "1. Buy Resources\n";
-		std::cout << "2. Sell Resources\n";
-		std::cout << "3. View Inventory\n";
-		std::cout << "4. View Equipment\n";
-		std::cout << "5. Craft Products\n";
-		std::cout << "6. View Character\n";
-		std::cout << "7. Exit Game\n\n";
-
-		std::cout << "================================\n\n";
-
-		std::cout << "Enter your choice:\n";
 		std::cin >> menuChoice;
 
 		if (std::cin.fail())
@@ -166,9 +199,9 @@ int main()
 				std::cout << "       PURCHASE COMPLETED       \n";
 				std::cout << "================================\n\n";
 
-				goldCoins = totalWealth / 10000;
-				silverCoins = (totalWealth % 10000) / 100;
-				copperCoins = totalWealth % 100;
+				goldCoins = calculateGold(totalWealth);
+				silverCoins = calculateSilver(totalWealth);
+				copperCoins = calculateCopper(totalWealth);
 
 				std::cout << "-----------COIN POUCH-----------\n\n";
 
@@ -244,9 +277,9 @@ int main()
 				std::cout << "         SALE COMPLETED         \n";
 				std::cout << "================================\n\n";
 
-				goldCoins = totalWealth / 10000;
-				silverCoins = (totalWealth % 10000) / 100;
-				copperCoins = totalWealth % 100;
+				goldCoins = calculateGold(totalWealth);
+				silverCoins = calculateSilver(totalWealth);
+				copperCoins = calculateCopper(totalWealth);
 
 				std::cout << "-----------COIN POUCH-----------\n\n";
 
