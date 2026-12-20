@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36617523/README.md)
 # Guild's Master — C++ Game Development Project
 
 **Developer:** Norbert Szegedi (NorS)  
@@ -7,24 +6,22 @@
 
 ## Project Overview
 
-Guild's Master is a medieval economic sandbox and management game designed to establish the programming foundations for a future 3D PC game with co-operative multiplayer.
+In Guild's Master, you start as an apprentice blacksmith with 5 iron ore and 200 copper. You can mine more ore, sell it for income or buy supplies. The forge checks your tools and materials before it lets you craft iron swords.
 
-Players will begin as ordinary medieval workers, develop professional skills, trade resources, craft products, establish businesses and eventually become influential guild masters.
+I built this C++ console prototype for my Games Programming admissions portfolio at SAE Institute. My long-term goal is a 3D medieval trading and management game where players can develop professions, run businesses and lead guilds together.
 
-The current prototype uses an interactive text-based interface to focus on C++ fundamentals, gameplay logic and software architecture before introducing graphics and more advanced systems.
-
-This repository documents my programming journey and forms part of my Games Programming admissions portfolio for SAE Institute.
+[Getting started](#getting-started) · [Mining example](#iron-ore-mining) · [Development roadmap](#development-roadmap) · [Runtime testing](#runtime-testing)
 
 ## Development Progress
 
 | Development Progress | Status |
 |---|---|
-| Core Modules Completed | 16/30 |
-| Curriculum Completion | 53.33% |
+| Core Modules Completed | 17/30 |
+| Curriculum Completion | 56.67% |
 | Optional Modules Completed | 1 |
-| Latest Completed Module | GM-016 — Function Parameters and Modular Trading Systems |
-| Next Module | GM-017 — Randomised Resource Gathering |
-| Successful Manual Runtime Tests | 63 |
+| Latest Completed Module | GM-017 — Randomised Resource Gathering |
+| Next Module | GM-018 — Hunger and Equipment Durability |
+| Successful Manual Runtime Tests | 69 |
 
 ## Current Features
 
@@ -51,6 +48,12 @@ This repository documents my programming journey and forms part of my Games Prog
 - Automatic wealth and inventory updates.
 - Transaction success and failure messages.
 
+### Resource Gathering
+
+- Visit the Iron Ore Mine to gather 1–5 units of ore per attempt.
+- See the current inventory, possible yield and updated ore total.
+- Sell mined ore at the blacksmith shop or keep it for crafting.
+
 ### Inventory and Equipment
 
 - Independent player inventory interface.
@@ -74,7 +77,7 @@ This repository documents my programming journey and forms part of my Games Prog
 
 ### Interactive Gameplay
 
-- Interactive seven-option main gameplay menu presented by a reusable function.
+- Interactive eight-option main gameplay menu presented by a reusable function.
 - Continuous gameplay using a persistent main gameplay loop.
 - Menu-driven architecture using switch statements.
 - Independent gameplay activity selection.
@@ -114,8 +117,9 @@ Enter your age:
 3. View Inventory
 4. View Equipment
 5. Craft Products
-6. View Character
-7. Exit Game
+6. Character Summary
+7. Iron Ore Mine
+8. Exit Game
 
 ================================
 
@@ -173,7 +177,49 @@ Iron Sword: 0
 ================================
 ```
 
-Inventory values automatically reflect successful purchasing, selling and manufacturing transactions.
+The inventory reflects mining, purchases, sales and successful crafting.
+
+## Iron Ore Mining
+
+Choose **7. Iron Ore Mine** to mine once. Each of the five possible yields has an equal chance. The same yield can occur on consecutive visits.
+
+```text
+================================
+          IRON ORE MINE
+================================
+
+You enter the mine...
+
+Current iron ore: 5
+
+Minimum Mining Yield: 1
+Maximum Mining Yield: 5
+
+You gathered 4 iron ore!
+
+Updated iron ore: 9
+================================
+```
+
+I initialise the generator once before the gameplay loop. Each visit uses the next draw from the generator. The variable `gatheredIronOre` holds the latest yield, while `ironOre` keeps the running total shared by mining, trading and crafting.
+
+```cpp
+gatheredIronOre = miningYield(generator);
+ironOre = ironOre + gatheredIronOre;
+```
+
+### One recorded session
+
+| Action | Iron ore in inventory | Wealth in copper |
+|---|---:|---:|
+| Start | 5 | 200 |
+| Mine five times, gathering 4, 4, 2, 5 and 3 | 23 | 200 |
+| Sell the 18 gathered ore at 7 copper each | 5 | 326 |
+| Buy 10 ore at 10 copper each | 15 | 226 |
+| Mine once more and gather 5 | 20 | 226 |
+| Attempt to craft five swords without all the tools | 20 | 226 |
+
+The five swords required 15 ore and 10 wood. The player had enough materials but lacked an anvil, a furnace and tongs. The forge rejected the request and left all 20 ore and 10 wood in the inventory.
 
 ## Currency System
 
@@ -195,7 +241,7 @@ GM-015 introduced four reusable functions, and GM-016 extended this approach wit
 
 | Function | Return type | Responsibility |
 |---|---|---|
-| `displayMainMenu()` | `void` | Display the seven-option menu and input prompt |
+| `displayMainMenu()` | `void` | Display the eight-option menu and input prompt |
 | `calculateGold(int totalWealth)` | `int` | Return whole gold coins |
 | `calculateSilver(int totalWealth)` | `int` | Return remaining whole silver coins |
 | `calculateCopper(int totalWealth)` | `int` | Return remaining copper coins |
@@ -424,7 +470,8 @@ Character Creation
         +-- View Inventory -----+
         +-- View Equipment -----+
         +-- Craft Products -----+
-        +-- View Character -----+
+        +-- Character Summary --+
+        +-- Iron Ore Mine ------+
         +-- Invalid Selection --+
         |
         +-- Exit Game
@@ -443,8 +490,9 @@ Character Creation
 | 3. View Inventory | Display current resources, equipment items and finished products |
 | 4. View Equipment | Display equipment ownership and crafting availability |
 | 5. Craft Products | Manufacture iron swords using available materials and equipment |
-| 6. View Character | Display character identity, statistics, progression and wealth |
-| 7. Exit Game | Safely terminate the gameplay session |
+| 6. Character Summary | Display character identity, statistics, progression and wealth |
+| 7. Iron Ore Mine | Gather 1–5 iron ore and add it to the inventory |
+| 8. Exit Game | End the gameplay session |
 
 After completing an activity, the player automatically returns to the main menu.
 
@@ -487,7 +535,7 @@ This scenario demonstrates persistent gameplay state, independent activity selec
 
 ### Controlled Game Termination
 
-Selecting option 7 changes the gameplay control variable, exits the switch statement and terminates the surrounding gameplay loop.
+Selecting option 8 sets `gameRunning` to `false`. The `break` statement exits the switch, and the surrounding loop ends when it checks `gameRunning` again.
 
 ```text
 ================================
@@ -499,7 +547,7 @@ Your medieval adventure ends here.
 ================================
 ```
 
-Successful termination has been verified with exit code 0 (0x0).
+Earlier milestones verified exit code 0. The exit option moved to 8 in GM-017 and awaits a fresh runtime check.
 
 ## Development Roadmap
 
@@ -528,7 +576,7 @@ Successful termination has been verified with exit code 0 (0x0).
 - [x] GM-014 — Switch statements and interactive main menu
 - [x] GM-015 — Functions and reusable currency management
 - [x] GM-016 — Function parameters and modular trading systems
-- [ ] GM-017 — Randomised resource gathering
+- [x] GM-017 — Randomised resource gathering
 - [ ] GM-018 — Hunger and equipment durability
 
 ### Phase 4 — Game Architecture
@@ -608,7 +656,7 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Gameplay architecture refactoring | Transforming sequential gameplay into interactive gameplay |
 | Integration testing | Verifying interactions between gameplay systems |
 | Regression testing | Verifying existing functionality after structural changes |
-| Function definitions | Creating reusable menu and currency functions |
+| Function definitions | Creating reusable menu, currency and trading functions |
 | Function calls | Executing reusable code from the gameplay loop |
 | Return types (`void`, `int`, `bool`) | Separating display operations, calculations and validation |
 | Parameters and arguments | Passing wealth, resource quantities and prices into functions |
@@ -619,6 +667,9 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Function calls in conditional expressions | Using the returned Boolean value directly in an if statement |
 | Modular programming | Separating selected responsibilities from `main()` |
 | Separation of responsibilities | Keeping transaction calculation, validation and game-state updates distinct |
+| Pseudorandom number generation | Seeding `std::mt19937` once using `std::random_device` |
+| Uniform integer distribution | Using `std::uniform_int_distribution<int>` to include both mining limits |
+| Testing random outcomes | Checking that each yield falls within range and adds correctly to the previous total |
 
 ## Runtime Testing
 
@@ -752,23 +803,37 @@ The trading system was regression-tested after extracting its calculation and va
 
 Ten individual trading scenarios have screenshot-supported outcomes. The combined gameplay regression was confirmed by the developer without a new screenshot. The three remaining scenarios were passed in previous milestones and were intentionally not repeated for GM-016. They are not counted as new passes.
 
+### GM-017 — Randomised Resource Gathering
+
+| Scenario | Observed outcome | Result |
+|---|---|---|
+| First mining attempt | Gathered 4 ore and increased the inventory from 5 to 9 | Passed |
+| Repeated mining | Five yields of 4, 4, 2, 5 and 3 brought the total to 23 | Passed |
+| Inventory synchronisation | Option 3 showed 23 ore, 10 wood, 1 hammer and 0 swords. Wealth remained at 200 copper | Passed |
+| Mining followed by selling | Selling 18 ore earned 126 copper and left 5 ore and 326 copper | Passed |
+| Purchasing followed by mining | Buying 10 ore and mining 5 brought the inventory to 20 ore. Wealth remained at 226 copper after mining | Passed |
+| Missing equipment protection | Crafting five swords failed with the correct message. The inventory retained 20 ore and 10 wood | Passed |
+
+**Six manual scenarios passed.** The screenshots show the maximum yield of 5. The observed yields ranged from 2 to 5. This small sample cannot establish how frequently each outcome occurs.
+
+**Deferred checks** include successful forging with mined ore, dedicated yield boundary tests, invalid menu selections and exiting through option 8. The menu screenshot confirms that all eight options are visible. Deferred checks are excluded from the pass total.
+
 ### Runtime Testing Summary
 
-| Milestone | System Tested | Passed | Failed | Not Repeated |
-|---|---|---:|---:|---:|
-| GM-009 | Purchase validation | 5 | 0 | 0 |
-| GM-010 | Resource selling | 6 | 0 | 0 |
-| GM-011 | Equipment ownership | 5 | 0 | 0 |
-| GM-012 | Crafting and manufacturing | 7 | 0 | 0 |
-| GM-013 | While loops and continuous gameplay | 6 | 0 | 0 |
-| GM-014 | Switch statements and interactive main menu | 9 | 0 | 0 |
-| GM-015 | Functions and currency regression | 14 | 0 | 0 |
-| GM-016 | Parameterised trading functions and regression | 11 | 0 | 3 |
-| **Total** | | **63** | **0** | **3** |
+| Milestone | System tested | Recorded passes |
+|---|---|---:|
+| GM-009 | Purchase validation | 5 |
+| GM-010 | Resource selling | 6 |
+| GM-011 | Equipment ownership | 5 |
+| GM-012 | Crafting and manufacturing | 7 |
+| GM-013 | While loops and continuous gameplay | 6 |
+| GM-014 | Switch statements and interactive main menu | 9 |
+| GM-015 | Functions and currency regression | 14 |
+| GM-016 | Parameterised trading functions and regression | 11 |
+| GM-017 | Mining, trading and crafting checks | 6 |
+| **Total** | | **69** |
 
-**Recorded success rate among executed tests: 100% (63/63).**
-
-Of the 63 recorded successful scenarios, 48 have screenshot-supported outcomes and 15 were self-reported. These counts include regression scenarios across milestones, not necessarily unique test cases. Three planned GM-016 scenarios were not repeated and are excluded from the executed-test success rate.
+Across these milestones, 54 recorded passes have screenshot evidence and 15 were self-reported. The total includes repeated checks after code changes. Each milestone records its own results, so a pass on an earlier version does not establish that the latest version still behaves the same way.
 
 ### Testing Methodology
 
@@ -814,7 +879,7 @@ Automated unit testing is not yet implemented.
 7. Enter a numerical character age.
 8. Select an activity from the interactive main menu.
 9. Continue selecting activities while maintaining your gameplay state.
-10. Select option 7 to safely exit the application.
+10. Select option 8 to exit the application.
 
 ### Gameplay Controls
 
@@ -825,8 +890,9 @@ Automated unit testing is not yet implemented.
 | 3 | View Inventory |
 | 4 | View Equipment |
 | 5 | Craft Products |
-| 6 | View Character |
-| 7 | Exit Game |
+| 6 | Character Summary |
+| 7 | Iron Ore Mine |
+| 8 | Exit Game |
 
 ### Crafting Demonstration
 
@@ -863,26 +929,16 @@ Restore the original equipment configuration after completing the demonstration.
 - Negative material requirements are displayed before crafting quantity validation.
 - Crafting does not yet affect stamina, experience or equipment durability.
 - Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
-- Resource gathering and production automation are not yet implemented.
+- Mining is limited to iron ore and currently costs no coins or stamina.
+- Production automation is planned.
 - Dynamic supply, demand and market pricing are not yet implemented.
 - Runtime testing is currently performed manually rather than through automated unit tests.
 
 ## Next Development Milestone
 
-### GM-017 — Randomised Resource Gathering
+### GM-018 — Hunger and Equipment Durability
 
-The next milestone will introduce random number generation through a resource-gathering activity.
-
-Planned objectives:
-
-- Understand pseudorandom number generation and bounded ranges.
-- Introduce an iron ore mining activity accessible through the gameplay menu.
-- Calculate a random quantity of gathered resources.
-- Update the player's inventory while preserving the existing game state.
-- Test that gathered quantities remain within the intended range.
-- Verify that resource gathering integrates with trading and crafting.
-
-GM-016 was completed on 20 December 2026, reaching 16/30 modules (53.33%) of the personal core curriculum. Completing GM-017 will bring the curriculum to 17/30 modules (56.67%).
+I plan to start by linking mining to stamina. I will then explore how repeated work affects hunger and equipment condition. One useful test case is a player with exactly enough stamina for one more mining attempt.
 
 ## Long-Term Vision
 
