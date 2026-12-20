@@ -18,12 +18,12 @@ This repository documents my programming journey and forms part of my Games Prog
 
 | Development Progress | Status |
 |---|---|
-| Core Modules Completed | 14/30 |
-| Curriculum Completion | 46.7% |
+| Core Modules Completed | 15/30 |
+| Curriculum Completion | 50% |
 | Optional Modules Completed | 1 |
-| Latest Completed Module | GM-014 — Switch Statements and Interactive Main Menu |
-| Next Module | GM-015 — Functions and Reusable Code |
-| Successful Manual Runtime Tests | 38 |
+| Latest Completed Module | GM-015 — Functions and Reusable Currency Management |
+| Next Module | GM-016 — Function Parameters and Modular Trading Systems |
+| Successful Manual Runtime Tests | 52 |
 
 ## Current Features
 
@@ -40,7 +40,7 @@ This repository documents my programming journey and forms part of my Games Prog
 
 - Coin Pouch with copper, silver and gold denominations.
 - Centralised wealth management.
-- Automatic currency conversion and synchronisation.
+- Automatic currency conversion and synchronisation using reusable functions.
 - Independent resource purchasing and selling activities.
 - Separate buying and selling prices.
 - Dynamic purchase cost and sales revenue calculations.
@@ -73,7 +73,7 @@ This repository documents my programming journey and forms part of my Games Prog
 
 ### Interactive Gameplay
 
-- Interactive seven-option main gameplay menu.
+- Interactive seven-option main gameplay menu presented by a reusable function.
 - Continuous gameplay using a persistent main gameplay loop.
 - Menu-driven architecture using switch statements.
 - Independent gameplay activity selection.
@@ -187,6 +187,29 @@ Total wealth is stored in copper equivalents as a single source of truth.
 Integer division and modulo calculate the displayed currency denominations.
 
 Currency values are synchronised at the beginning of each gameplay iteration and following successful trading transactions.
+
+## Reusable Functions and Modular Architecture
+
+GM-015 introduced four reusable functions defined before `main()`.
+
+| Function | Return type | Responsibility |
+|---|---|---|
+| `displayMainMenu()` | `void` | Display the seven-option menu and input prompt |
+| `calculateGold(int totalWealth)` | `int` | Return whole gold coins |
+| `calculateSilver(int totalWealth)` | `int` | Return remaining whole silver coins |
+| `calculateCopper(int totalWealth)` | `int` | Return remaining copper coins |
+
+The currency functions receive total wealth by value and return calculated denominations without changing the player's wealth or printing output.
+
+```cpp
+goldCoins = calculateGold(totalWealth);
+silverCoins = calculateSilver(totalWealth);
+copperCoins = calculateCopper(totalWealth);
+```
+
+These calls replace repeated formulas at the beginning of the gameplay loop and after successful purchases and sales. Existing variables are reassigned rather than redeclared, avoiding variable shadowing.
+
+This refactoring applies the DRY principle and separates menu presentation and currency calculations from the main gameplay logic. Trading and crafting logic remain inside `main()`.
 
 ## Two-Way Trading Economy
 
@@ -353,9 +376,9 @@ Character Creation
         v
     Main Gameplay Loop <--------+
         |                       |
-    Currency Conversion         |
+    Currency Function Calls     |
         |                       |
-    Interactive Main Menu       |
+    displayMainMenu()           |
         |                       |
     Switch Statement            |
         |                       |
@@ -466,8 +489,8 @@ Successful termination has been verified with exit code 0 (0x0).
 
 - [x] GM-013 — While loops and continuous gameplay
 - [x] GM-014 — Switch statements and interactive main menu
-- [ ] GM-015 — Functions and reusable code
-- [ ] GM-016 — Function parameters and trading
+- [x] GM-015 — Functions and reusable currency management
+- [ ] GM-016 — Function parameters and modular trading systems
 - [ ] GM-017 — Randomised resource gathering
 - [ ] GM-018 — Hunger and equipment durability
 
@@ -548,6 +571,13 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Gameplay architecture refactoring | Transforming sequential gameplay into interactive gameplay |
 | Integration testing | Verifying interactions between gameplay systems |
 | Regression testing | Verifying existing functionality after structural changes |
+
+| Function definitions | Creating reusable menu and currency functions |
+| Function calls | Executing reusable code from the gameplay loop |
+| Return types (`void`, `int`) | Separating display operations from calculations |
+| Parameters and arguments | Passing current wealth into currency functions |
+| Return statements | Returning calculated denominations |
+| Modular programming | Separating selected responsibilities from `main()` |
 
 ## Runtime Testing
 
@@ -633,6 +663,29 @@ Runtime testing is performed throughout development to verify gameplay mechanics
 
 **Tests passed: 9/9**
 
+### GM-015 — Functions and Reusable Currency Management
+
+| Test scenario | Result |
+|---|---|
+| Default wealth: 200 copper | Passed |
+| Boundary: 0 copper | Passed |
+| Boundary: 99 copper | Passed |
+| Boundary: 100 copper | Passed |
+| Boundary: 9,999 copper | Passed |
+| Boundary: 10,000 copper | Passed |
+| Currency conversion: 15,750 copper | Passed |
+| Currency conversion: 127,845 copper | Passed |
+| Purchase transaction | Passed |
+| Selling transaction | Passed |
+| Combined trading, crafting and inspection | Passed |
+| Invalid numerical menu selection | Passed |
+| Non-numerical menu input | Passed |
+| Independent controlled termination | Passed |
+
+**Tests passed: 14/14**
+
+The displayed outcomes are supported by screenshots. Starting wealth declarations were not visible in the currency test screenshots; the expected starting values were used for comparison. Temporary test settings were restored after testing.
+
 ### Runtime Testing Summary
 
 | Milestone | System Tested | Passed | Failed |
@@ -643,9 +696,12 @@ Runtime testing is performed throughout development to verify gameplay mechanics
 | GM-012 | Crafting and manufacturing | 7 | 0 |
 | GM-013 | While loops and continuous gameplay | 6 | 0 |
 | GM-014 | Switch statements and interactive main menu | 9 | 0 |
-| **Total** | | **38** | **0** |
+| GM-015 | Functions and currency regression | 14 | 0 |
+| **Total** | | **52** | **0** |
 
-**Final recorded test success rate: 100% (38/38)**
+**Final recorded test success rate: 100% (52/52)**
+
+Of the 52 recorded successful scenarios, 38 have screenshot-supported outcomes and 14 were previously self-reported. These counts include regression scenarios across milestones, not necessarily unique test cases.
 
 ### Testing Methodology
 
@@ -726,8 +782,10 @@ Restore the original equipment configuration after completing the demonstration.
 - Gameplay activities are organised within a single main menu without dedicated submenus.
 - Game state is preserved during the active gameplay session but is lost when the application closes.
 - Save and load functionality is not yet implemented.
-- Currency conversion logic is repeated rather than organised into reusable functions.
-- Gameplay systems are currently implemented within the main function.
+- Currency formulas are centralised in reusable functions, but currency update calls and coin pouch displays are still repeated.
+- Most gameplay systems remain inside a large `main()` function.
+- Inventory display and input validation logic remain duplicated.
+- Currency denominations are hardcoded.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
 - Character progression and guild rank advancement are not yet implemented.
 - Graphics and multiplayer are not yet implemented.
@@ -744,22 +802,20 @@ Restore the original equipment configuration after completing the demonstration.
 
 ## Next Development Milestone
 
-### GM-015 — Functions and Reusable Code
+### GM-016 — Function Parameters and Modular Trading Systems
 
-The next development milestone will introduce reusable functions to improve the organisation, readability and maintainability of the existing source code.
+The next milestone will extend function-based organisation to the trading system.
 
 Planned objectives:
 
-- Introduce function declarations and definitions.
-- Understand function calls and execution flow.
-- Understand function return types.
-- Reduce repeated currency conversion calculations.
-- Improve code modularity.
-- Apply the DRY principle.
-- Establish foundations for separating gameplay systems into reusable components.
-- Preserve existing gameplay functionality during refactoring.
+- Practise functions with multiple parameters and arguments.
+- Separate purchase cost and sales revenue calculations into reusable functions.
+- Introduce reusable trading validation logic.
+- Understand how returned values support gameplay decisions.
+- Reduce duplication while preserving existing transaction behaviour.
+- Perform manual regression testing after refactoring.
 
-Successful completion of GM-015 will represent the 50% completion milestone of the current 30-module core programming curriculum.
+GM-015 was completed on 20 December 2026, reaching 50% of the personal 30-module core curriculum. Completing GM-016 will bring the curriculum to 16/30 modules (53.33%).
 
 ## Long-Term Vision
 
