@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <random>
 
 
 // Main Menu Function
@@ -15,8 +16,9 @@ void displayMainMenu()
 	std::cout << "3. View Inventory\n";
 	std::cout << "4. View Equipment\n";
 	std::cout << "5. Craft Products\n";
-	std::cout << "6. View Character\n";
-	std::cout << "7. Exit Game\n\n";
+	std::cout << "6. Character Summary\n";
+	std::cout << "7. Iron Ore Mine\n";
+	std::cout << "8. Exit Game\n\n";
 
 	std::cout << "================================\n\n";
 
@@ -138,6 +140,21 @@ int main()
 	int craftQuantity = 0;
 	int totalIronOreRequired = 0;
 	int totalWoodRequired = 0;
+
+
+	// Resource Gathering Variables
+
+	int minimumMiningYield = 1;
+	int maximumMiningYield = 5;
+	int gatheredIronOre = 0;
+
+
+	// Random Number Generator
+
+	std::random_device rd;
+	std::mt19937 generator(rd());
+	std::uniform_int_distribution<int>
+		miningYield(minimumMiningYield, maximumMiningYield);
 
 
 	// Gameplay Control
@@ -550,6 +567,33 @@ int main()
 			break;
 
 		case 7:
+			// Iron Ore Mine
+
+			std::cout << "================================\n";
+			std::cout << "          IRON ORE MINE         \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "You enter the mine...\n\n";
+
+
+			std::cout << "Current iron ore: " << ironOre << "\n\n";
+
+			std::cout << "Minimum Mining Yield: " << minimumMiningYield << "\n";
+			std::cout << "Maximum Mining Yield: " << maximumMiningYield << "\n\n";
+
+			// Mining Calculation
+
+			gatheredIronOre = miningYield(generator);
+			ironOre = ironOre + gatheredIronOre;
+
+			std::cout << "You gathered " << gatheredIronOre << " iron ore!\n\n";
+
+			std::cout << "Updated iron ore: " << ironOre << "\n";
+
+			std::cout << "================================\n";
+			break;
+
+		case 8:
 			gameRunning = false;
 
 			std::cout << "================================\n";
@@ -563,7 +607,7 @@ int main()
 
 		default:
 			std::cout << "Invalid menu selection!\n";
-			std::cout << "Please select a number between 1 and 7.\n";
+			std::cout << "Please select a number between 1 and 8.\n";
 			break;
 		}
 	}
