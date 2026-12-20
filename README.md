@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36617523/README.md)
 # Guild's Master — C++ Game Development Project
 
 **Developer:** Norbert Szegedi (NorS)  
@@ -18,12 +19,12 @@ This repository documents my programming journey and forms part of my Games Prog
 
 | Development Progress | Status |
 |---|---|
-| Core Modules Completed | 15/30 |
-| Curriculum Completion | 50% |
+| Core Modules Completed | 16/30 |
+| Curriculum Completion | 53.33% |
 | Optional Modules Completed | 1 |
-| Latest Completed Module | GM-015 — Functions and Reusable Currency Management |
-| Next Module | GM-016 — Function Parameters and Modular Trading Systems |
-| Successful Manual Runtime Tests | 52 |
+| Latest Completed Module | GM-016 — Function Parameters and Modular Trading Systems |
+| Next Module | GM-017 — Randomised Resource Gathering |
+| Successful Manual Runtime Tests | 63 |
 
 ## Current Features
 
@@ -43,9 +44,9 @@ This repository documents my programming journey and forms part of my Games Prog
 - Automatic currency conversion and synchronisation using reusable functions.
 - Independent resource purchasing and selling activities.
 - Separate buying and selling prices.
-- Dynamic purchase cost and sales revenue calculations.
-- Purchase affordability validation.
-- Resource availability validation.
+- Reusable functions for purchase cost and sales revenue calculations.
+- Reusable Boolean functions for purchase affordability and resource availability validation.
+- Transaction validation using multiple function parameters.
 - Protection against zero and negative transaction quantities.
 - Automatic wealth and inventory updates.
 - Transaction success and failure messages.
@@ -190,7 +191,7 @@ Currency values are synchronised at the beginning of each gameplay iteration and
 
 ## Reusable Functions and Modular Architecture
 
-GM-015 introduced four reusable functions defined before `main()`.
+GM-015 introduced four reusable functions, and GM-016 extended this approach with four additional trading functions. Eight reusable functions are now defined before `main()`.
 
 | Function | Return type | Responsibility |
 |---|---|---|
@@ -198,6 +199,10 @@ GM-015 introduced four reusable functions defined before `main()`.
 | `calculateGold(int totalWealth)` | `int` | Return whole gold coins |
 | `calculateSilver(int totalWealth)` | `int` | Return remaining whole silver coins |
 | `calculateCopper(int totalWealth)` | `int` | Return remaining copper coins |
+| `calculatePurchaseCost(int price, int quantity)` | `int` | Return the total purchase cost in copper equivalents |
+| `calculateSaleRevenue(int price, int quantity)` | `int` | Return the total sales revenue in copper equivalents |
+| `canPurchase(int wealth, int cost, int quantity)` | `bool` | Return whether the purchase is affordable and the quantity is positive |
+| `canSell(int availableQuantity, int quantity)` | `bool` | Return whether sufficient resources are available and the quantity is positive |
 
 The currency functions receive total wealth by value and return calculated denominations without changing the player's wealth or printing output.
 
@@ -209,13 +214,45 @@ copperCoins = calculateCopper(totalWealth);
 
 These calls replace repeated formulas at the beginning of the gameplay loop and after successful purchases and sales. Existing variables are reassigned rather than redeclared, avoiding variable shadowing.
 
-This refactoring applies the DRY principle and separates menu presentation and currency calculations from the main gameplay logic. Trading and crafting logic remain inside `main()`.
+### Modular Trading Functions (GM-016)
+
+The new trading functions receive their parameters by value and return calculated amounts or Boolean validation results without modifying the original player variables.
+
+Purchase and sale calculations are performed through reusable function calls:
+
+```cpp
+ironOreTotalCost = calculatePurchaseCost(ironOrePrice, purchaseQuantity);
+ironOreTotalRevenue = calculateSaleRevenue(ironOreSellPrice, sellQuantity);
+```
+
+The transaction conditions use the returned Boolean results:
+
+```cpp
+if (canPurchase(totalWealth, ironOreTotalCost, purchaseQuantity))
+{
+    // Process successful purchase.
+}
+```
+
+```cpp
+if (canSell(ironOre, sellQuantity))
+{
+    // Process successful sale.
+}
+```
+
+The purchase validation requires sufficient wealth and a quantity greater than zero. The sale validation requires sufficient inventory and a quantity greater than zero. Exact affordability and exact inventory quantities are accepted.
+
+Calculation, validation and transaction execution have distinct responsibilities. The functions calculate or validate; the existing switch cases perform the actual wealth and inventory updates, currency synchronisation and transaction messages.
+
+This refactoring applies the DRY principle, introduces reusable parameterised trading logic and makes it easier to extend calculations to additional resources later. Trading execution, crafting and most interface code remain inside `main()`.
 
 ## Two-Way Trading Economy
 
 The trading system allows players to independently purchase and sell resources through the interactive main menu.
 
-- Transaction validation using logical operators.
+- Transaction validation using reusable Boolean functions and logical operators.
+- Calculation functions accept resource price and quantity as independent arguments.
 - Protection against negative and zero purchase quantities.
 - Separate error messages for invalid quantities and insufficient funds.
 - Multiple transaction outcomes using if, else if and else statements.
@@ -316,7 +353,7 @@ The equipment ownership system was successfully tested across five different own
 
 ## Crafting and Manufacturing System
 
-The crafting system allows players to manufacture finished products using available resources and equipment.
+The crafting system allows players to manufacture finished products using available resources and equipment. Successful crafting currently requires temporarily enabling the missing equipment in the source code because equipment acquisition has not yet been implemented.
 
 - Independent crafting activity through the main menu.
 - Interactive iron sword crafting interface.
@@ -490,7 +527,7 @@ Successful termination has been verified with exit code 0 (0x0).
 - [x] GM-013 — While loops and continuous gameplay
 - [x] GM-014 — Switch statements and interactive main menu
 - [x] GM-015 — Functions and reusable currency management
-- [ ] GM-016 — Function parameters and modular trading systems
+- [x] GM-016 — Function parameters and modular trading systems
 - [ ] GM-017 — Randomised resource gathering
 - [ ] GM-018 — Hunger and equipment durability
 
@@ -531,7 +568,7 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Comparison operators | Affordability, resource availability and quantity validation |
 | Conditional statements (if, else if, else) | Determining transaction and crafting outcomes |
 | Logical AND (&&) | Combining multiple transaction and crafting requirements |
-| Logical OR (OR operator) | Detecting missing essential equipment |
+| Logical OR (`\|\|`) | Detecting missing essential equipment |
 | Logical NOT (!) | Checking equipment that the player does not own |
 | Compound conditional expressions | Validating complete manufacturing requirements |
 | Independent conditional statements | Displaying individual equipment ownership |
@@ -571,13 +608,17 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Gameplay architecture refactoring | Transforming sequential gameplay into interactive gameplay |
 | Integration testing | Verifying interactions between gameplay systems |
 | Regression testing | Verifying existing functionality after structural changes |
-
 | Function definitions | Creating reusable menu and currency functions |
 | Function calls | Executing reusable code from the gameplay loop |
-| Return types (`void`, `int`) | Separating display operations from calculations |
-| Parameters and arguments | Passing current wealth into currency functions |
-| Return statements | Returning calculated denominations |
+| Return types (`void`, `int`, `bool`) | Separating display operations, calculations and validation |
+| Parameters and arguments | Passing wealth, resource quantities and prices into functions |
+| Multiple function parameters | Supplying price, quantity, cost and available resources to reusable trading logic |
+| Pass-by-value | Calculating and validating transactions without modifying the original arguments |
+| Return statements | Returning calculated denominations, transaction amounts and validation results |
+| Boolean return values | Using `canPurchase()` and `canSell()` to determine transaction outcomes |
+| Function calls in conditional expressions | Using the returned Boolean value directly in an if statement |
 | Modular programming | Separating selected responsibilities from `main()` |
+| Separation of responsibilities | Keeping transaction calculation, validation and game-state updates distinct |
 
 ## Runtime Testing
 
@@ -686,22 +727,48 @@ Runtime testing is performed throughout development to verify gameplay mechanics
 
 The displayed outcomes are supported by screenshots. Starting wealth declarations were not visible in the currency test screenshots; the expected starting values were used for comparison. Temporary test settings were restored after testing.
 
+### GM-016 — Function Parameters and Modular Trading Systems
+
+The trading system was regression-tested after extracting its calculation and validation functions. Individual trading scenarios use the default starting state of 200 copper and five iron ore.
+
+| Test scenario | Expected outcome | Result |
+|---|---|---|
+| Purchase 5 iron ore | Cost 50 copper; wealth 150; inventory 10 iron ore | Passed |
+| Purchase 20 iron ore (exact affordability) | Cost 200 copper; wealth 0; inventory 25 iron ore | Passed |
+| Purchase 21 iron ore (insufficient funds) | Rejected; wealth and inventory unchanged | Passed |
+| Purchase 0 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
+| Purchase -5 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
+| Sell 3 iron ore | Revenue 21 copper; wealth 221; inventory 2 iron ore | Passed |
+| Sell 5 iron ore (entire inventory) | Revenue 35 copper; wealth 235; inventory 0 iron ore | Passed |
+| Sell 6 iron ore (insufficient inventory) | Rejected; wealth and inventory unchanged | Passed |
+| Sell 0 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
+| Sell -3 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
+| Combined gameplay and trading regression | Existing gameplay and state updates remain consistent | Passed (developer-reported) |
+| Invalid numerical menu selection | Invalid selection rejected | Not repeated |
+| Non-numerical menu input | Input failure detected | Not repeated |
+| Independent controlled termination | Exit option terminates the gameplay loop | Not repeated |
+
+**Tests executed: 11/14 — 11 passed, 0 failed, 3 not repeated.**
+
+Ten individual trading scenarios have screenshot-supported outcomes. The combined gameplay regression was confirmed by the developer without a new screenshot. The three remaining scenarios were passed in previous milestones and were intentionally not repeated for GM-016. They are not counted as new passes.
+
 ### Runtime Testing Summary
 
-| Milestone | System Tested | Passed | Failed |
-|---|---|---:|---:|
-| GM-009 | Purchase validation | 5 | 0 |
-| GM-010 | Resource selling | 6 | 0 |
-| GM-011 | Equipment ownership | 5 | 0 |
-| GM-012 | Crafting and manufacturing | 7 | 0 |
-| GM-013 | While loops and continuous gameplay | 6 | 0 |
-| GM-014 | Switch statements and interactive main menu | 9 | 0 |
-| GM-015 | Functions and currency regression | 14 | 0 |
-| **Total** | | **52** | **0** |
+| Milestone | System Tested | Passed | Failed | Not Repeated |
+|---|---|---:|---:|---:|
+| GM-009 | Purchase validation | 5 | 0 | 0 |
+| GM-010 | Resource selling | 6 | 0 | 0 |
+| GM-011 | Equipment ownership | 5 | 0 | 0 |
+| GM-012 | Crafting and manufacturing | 7 | 0 | 0 |
+| GM-013 | While loops and continuous gameplay | 6 | 0 | 0 |
+| GM-014 | Switch statements and interactive main menu | 9 | 0 | 0 |
+| GM-015 | Functions and currency regression | 14 | 0 | 0 |
+| GM-016 | Parameterised trading functions and regression | 11 | 0 | 3 |
+| **Total** | | **63** | **0** | **3** |
 
-**Final recorded test success rate: 100% (52/52)**
+**Recorded success rate among executed tests: 100% (63/63).**
 
-Of the 52 recorded successful scenarios, 38 have screenshot-supported outcomes and 14 were previously self-reported. These counts include regression scenarios across milestones, not necessarily unique test cases.
+Of the 63 recorded successful scenarios, 48 have screenshot-supported outcomes and 15 were self-reported. These counts include regression scenarios across milestones, not necessarily unique test cases. Three planned GM-016 scenarios were not repeated and are excluded from the executed-test success rate.
 
 ### Testing Methodology
 
@@ -783,7 +850,7 @@ Restore the original equipment configuration after completing the demonstration.
 - Game state is preserved during the active gameplay session but is lost when the application closes.
 - Save and load functionality is not yet implemented.
 - Currency formulas are centralised in reusable functions, but currency update calls and coin pouch displays are still repeated.
-- Most gameplay systems remain inside a large `main()` function.
+- Menu display, currency calculations and trading calculation/validation functions are modularised, but transaction execution, crafting and most gameplay interfaces remain inside a large `main()` function.
 - Inventory display and input validation logic remain duplicated.
 - Currency denominations are hardcoded.
 - Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
@@ -802,20 +869,20 @@ Restore the original equipment configuration after completing the demonstration.
 
 ## Next Development Milestone
 
-### GM-016 — Function Parameters and Modular Trading Systems
+### GM-017 — Randomised Resource Gathering
 
-The next milestone will extend function-based organisation to the trading system.
+The next milestone will introduce random number generation through a resource-gathering activity.
 
 Planned objectives:
 
-- Practise functions with multiple parameters and arguments.
-- Separate purchase cost and sales revenue calculations into reusable functions.
-- Introduce reusable trading validation logic.
-- Understand how returned values support gameplay decisions.
-- Reduce duplication while preserving existing transaction behaviour.
-- Perform manual regression testing after refactoring.
+- Understand pseudorandom number generation and bounded ranges.
+- Introduce an iron ore mining activity accessible through the gameplay menu.
+- Calculate a random quantity of gathered resources.
+- Update the player's inventory while preserving the existing game state.
+- Test that gathered quantities remain within the intended range.
+- Verify that resource gathering integrates with trading and crafting.
 
-GM-015 was completed on 20 December 2026, reaching 50% of the personal 30-module core curriculum. Completing GM-016 will bring the curriculum to 16/30 modules (53.33%).
+GM-016 was completed on 20 December 2026, reaching 16/30 modules (53.33%) of the personal core curriculum. Completing GM-017 will bring the curriculum to 17/30 modules (56.67%).
 
 ## Long-Term Vision
 
