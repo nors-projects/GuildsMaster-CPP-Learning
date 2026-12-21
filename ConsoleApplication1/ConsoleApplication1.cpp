@@ -507,6 +507,7 @@ int main()
 				ironOre = ironOre - totalIronOreRequired;
 				wood = wood - totalWoodRequired;
 				ironSword = ironSword + craftQuantity;
+
 				std::cout << "================================\n";
 				std::cout << "       CRAFTING COMPLETED       \n";
 				std::cout << "================================\n\n";
@@ -667,7 +668,7 @@ int main()
 					std::cout << "You have collapsed from exhaustion!\n\n";
 
 					std::cout << "A travelling healer has rescued you.\n";
-					std::cout << "You have lost " << unconsciousnessPenaltyPercent << " % of your wealth.\n\n";
+					std::cout << "You have lost " << unconsciousnessPenaltyPercent << "% of your wealth.\n\n";
 
 					std::cout << "Copper lost: " << wealthLost << "\n";
 					std::cout << "Remaining wealth: " << totalWealth << " copper\n\n";
