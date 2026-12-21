@@ -11,14 +11,16 @@ void displayMainMenu()
 	std::cout << "        GUILD'S MASTER          \n";
 	std::cout << "================================\n\n";
 
-	std::cout << "1. Buy Resources\n";
-	std::cout << "2. Sell Resources\n";
-	std::cout << "3. View Inventory\n";
-	std::cout << "4. View Equipment\n";
-	std::cout << "5. Craft Products\n";
-	std::cout << "6. Character Summary\n";
-	std::cout << "7. Iron Ore Mine\n";
-	std::cout << "8. Exit Game\n\n";
+	std::cout << "1.  Buy Resources\n";
+	std::cout << "2.  Sell Resources\n";
+	std::cout << "3.  View Inventory\n";
+	std::cout << "4.  View Equipment\n";
+	std::cout << "5.  Craft Products\n";
+	std::cout << "6.  Character Summary\n";
+	std::cout << "7.  Iron Ore Mine\n";
+	std::cout << "8.  Rest\n";
+	std::cout << "9.  Eat\n";
+	std::cout << "10. Exit Game\n\n";
 
 	std::cout << "================================\n\n";
 
@@ -82,11 +84,31 @@ int main()
 	int age = 0;
 
 
+	// Player Statistics Constants
+
+	const int maximumStamina = 100;
+	const int miningStaminaCost = 10;
+	const int restingRecovery = 25;
+	const int maximumFullness = 100;
+	const int miningFullnessCost = 5;
+	const int restingFullnessCost = 2;
+	const int breadFullnessRecovery = 20;
+	const int starvationDamage = 5;
+
+
+	// Unconsciousness Constants
+
+	const int unconsciousnessPenaltyPercent = 20;
+	const int unconsciousnessHealthRecovery = 30;
+	const int unconsciousnessStaminaRecovery = 20;
+	const int unconsciousnessFullnessRecovery = 10;
+
+
 	// Player Statistics
 
 	int health = 100;
-	int hunger = 20;
-	int stamina = 100;
+	int fullness = maximumFullness;
+	int stamina = maximumStamina;
 
 
 	// Progression
@@ -107,6 +129,7 @@ int main()
 
 	int ironOre = 5;
 	int wood = 10;
+	int bread = 3;
 	int hammer = 1;
 	int ironSword = 0;
 
@@ -374,6 +397,7 @@ int main()
 
 			std::cout << "Iron Ore: " << ironOre << "\n";
 			std::cout << "Wood: " << wood << "\n";
+			std::cout << "Bread: " << bread << "\n";
 			std::cout << "Hammer: " << hammer << "\n";
 			std::cout << "Iron Sword: " << ironSword << "\n\n";
 
@@ -548,7 +572,7 @@ int main()
 			std::cout << "--------- PLAYER STATS ---------\n\n";
 
 			std::cout << "Health: " << health << "\n";
-			std::cout << "Hunger: " << hunger << "\n";
+			std::cout << "Fullness: " << fullness << "\n";
 			std::cout << "Stamina: " << stamina << "\n\n";
 
 			std::cout << "--------- PROGRESSION ----------\n\n";
@@ -578,22 +602,230 @@ int main()
 
 			std::cout << "Current iron ore: " << ironOre << "\n\n";
 
-			std::cout << "Minimum Mining Yield: " << minimumMiningYield << "\n";
-			std::cout << "Maximum Mining Yield: " << maximumMiningYield << "\n\n";
+			std::cout << "Current Health: " << health << "\n";
+			std::cout << "Current Stamina: " << stamina << "\n";
+			std::cout << "Mining Stamina Cost: " << miningStaminaCost << "\n\n";
 
-			// Mining Calculation
+			if (stamina >= miningStaminaCost)
+			{
+				std::cout << "Minimum Mining Yield: " << minimumMiningYield << "\n";
+				std::cout << "Maximum Mining Yield: " << maximumMiningYield << "\n\n";
 
-			gatheredIronOre = miningYield(generator);
-			ironOre = ironOre + gatheredIronOre;
+				// Mining Calculation
 
-			std::cout << "You gathered " << gatheredIronOre << " iron ore!\n\n";
+				gatheredIronOre = miningYield(generator);
+				ironOre = ironOre + gatheredIronOre;
+				stamina = stamina - miningStaminaCost;
+				if (fullness == 0)
+				{
+					const int previousHealth = health;
+					health = health - starvationDamage;
 
-			std::cout << "Updated iron ore: " << ironOre << "\n";
+					if (health < 0)
+					{
+						health = 0;
+					}
 
-			std::cout << "================================\n";
+					const int actualHealthLost = previousHealth - health;
+
+					std::cout << "================================\n";
+					std::cout << "            STARVATION          \n";
+					std::cout << "================================\n\n";
+
+					std::cout << "You are starving!\n";
+					std::cout << "Mining has damaged your health.\n\n";
+
+					std::cout << "Health lost: " << actualHealthLost << "\n";
+					std::cout << "Remaining Health: " << health << "\n";
+					std::cout << "================================\n";
+				}
+				fullness = fullness - miningFullnessCost;
+
+				if (fullness < 0)
+				{
+					fullness = 0;
+				}
+
+				if (health == 0)
+				{
+					// Financial Penalty
+
+					const int wealthLost = totalWealth * unconsciousnessPenaltyPercent / 100;
+
+					totalWealth = totalWealth - wealthLost;
+
+					// Player Recovery
+
+					health = unconsciousnessHealthRecovery;
+					stamina = unconsciousnessStaminaRecovery;
+					fullness = unconsciousnessFullnessRecovery;
+
+					std::cout << "================================\n";
+					std::cout << "           UNCONSCIOUS          \n";
+					std::cout << "================================\n\n";
+
+					std::cout << "You have collapsed from exhaustion!\n\n";
+
+					std::cout << "A travelling healer has rescued you.\n";
+					std::cout << "You have lost " << unconsciousnessPenaltyPercent << " % of your wealth.\n\n";
+
+					std::cout << "Copper lost: " << wealthLost << "\n";
+					std::cout << "Remaining wealth: " << totalWealth << " copper\n\n";
+
+					std::cout << "================================\n";
+					std::cout << "             RECOVERY           \n";
+					std::cout << "================================\n\n";
+
+					std::cout << "Health: " << health << "\n";
+					std::cout << "Stamina: " << stamina << "\n";
+					std::cout << "Fullness: " << fullness << "\n\n";
+
+					std::cout << "You are back on your feet!\n";
+					std::cout << "================================\n";
+				}
+
+				std::cout << "You gathered " << gatheredIronOre << " iron ore!\n\n";
+
+				std::cout << "Updated iron ore: " << ironOre << "\n";
+				std::cout << "Remaining Health: " << health << "\n";
+				std::cout << "Remaining Stamina: " << stamina << "\n";
+				std::cout << "Remaining Fullness: " << fullness << "\n";
+				std::cout << "================================\n";
+			}
+
+			else
+			{
+				std::cout << "================================\n";
+				std::cout << "          MINING FAILED         \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You do not have enough stamina!\n\n";
+
+				std::cout << "You need to rest before mining again.\n\n";
+
+				std::cout << "Your inventory remains unchanged.\n";
+				std::cout << "================================\n";
+			}
 			break;
 
 		case 8:
+			// Rest Calculation
+
+			std::cout << "================================\n";
+			std::cout << "        REST AND RECOVER        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Current Stamina: " << stamina << "\n";
+			std::cout << "Maximum Stamina: " << maximumStamina << "\n";
+			std::cout << "Resting Recovery: " << restingRecovery << "\n";
+			std::cout << "Current Fullness: " << fullness << "\n";
+			std::cout << "Resting Fullness Cost: " << restingFullnessCost << "\n\n";
+
+			std::cout << "================================\n";
+
+			if (stamina < maximumStamina)
+			{
+				stamina = stamina + restingRecovery;
+				fullness = fullness - restingFullnessCost;
+
+				if (stamina > maximumStamina)
+				{
+					stamina = maximumStamina;
+				}
+
+				if (fullness < 0)
+				{
+					fullness = 0;
+				}
+				std::cout << "================================\n";
+				std::cout << "         REST COMPLETED         \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You feel refreshed!\n\n";
+
+				std::cout << "Updated Stamina: " << stamina << "\n";
+				std::cout << "Updated Fullness: " << fullness << "\n";
+				std::cout << "================================\n";
+			}
+			else
+			{
+				std::cout << "================================\n";
+				std::cout << "        REST UNAVAILABLE        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You are already fully rested!\n\n";
+
+				std::cout << "Your stamina remains unchanged.\n";
+				std::cout << "================================\n";
+			}
+			break;
+
+		case 9:
+			std::cout << "================================\n";
+			std::cout << "        FOOD CONSUMPTION        \n";
+			std::cout << "================================\n\n";
+
+			std::cout << "Current Fullness: " << fullness << "\n";
+			std::cout << "Maximum Fullness: " << maximumFullness << "\n";
+			std::cout << "Available Bread: " << bread << "\n";
+			std::cout << "Bread Recovery: " << breadFullnessRecovery << "\n\n";
+
+			if (maximumFullness > fullness && bread > 0)
+			{
+				bread = bread - 1;
+				fullness = fullness + breadFullnessRecovery;
+
+				if (fullness > maximumFullness)
+				{
+					fullness = maximumFullness;
+				}
+
+				// Eating successful
+
+				std::cout << "================================\n";
+				std::cout << "       YOU ATE SOME FOOD        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You ate one piece of bread!\n\n";
+
+				std::cout << "Updated Fullness: " << fullness << "\n";
+				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "================================\n";
+			}
+			else if (maximumFullness == fullness)
+			{
+				// Eating unavailable
+
+				std::cout << "================================\n";
+				std::cout << "      YOU ARE ALREADY FULL      \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You are stuffed!\n\n";
+
+				std::cout << "Fullness: " << fullness << "\n";
+				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "================================\n";
+			}
+			else
+			{
+				// No bread remaining
+
+				std::cout << "================================\n";
+				std::cout << "        NOT ENOUGH BREAD        \n";
+				std::cout << "================================\n\n";
+
+				std::cout << "You do not have enough bread!\n\n";
+
+				std::cout << "Fullness: " << fullness << "\n";
+				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "================================\n";
+			}
+
+
+
+			break;
+
+		case 10:
 			gameRunning = false;
 
 			std::cout << "================================\n";
@@ -607,7 +839,7 @@ int main()
 
 		default:
 			std::cout << "Invalid menu selection!\n";
-			std::cout << "Please select a number between 1 and 8.\n";
+			std::cout << "Please select a number between 1 and 10.\n";
 			break;
 		}
 	}
