@@ -1,27 +1,27 @@
 # Guild's Master — C++ Game Development Project
 
-**Developer:** Norbert Szegedi (NorS)  
-**Status:** Active development — interactive console-based C++ prototype  
+**Developer:** Norbert Szegedi (NorS)\
+**Status:** Active development — interactive console-based C++ prototype\
 **Portfolio target:** 20 January 2027
 
 ## Project Overview
 
-In Guild's Master, you start as an apprentice blacksmith with 5 iron ore and 200 copper. You can mine more ore, sell it for income or buy supplies. The forge checks your tools and materials before it lets you craft iron swords.
+In Guild's Master, you start as an apprentice blacksmith with 5 iron ore, 3 loaves of bread and 200 copper. You can mine more ore, sell it for income or buy supplies. Mining uses stamina and fullness, so you need to decide when to rest or eat. The forge checks your tools and materials before it lets you craft iron swords.
 
 I built this C++ console prototype for my Games Programming admissions portfolio at SAE Institute. My long-term goal is a 3D medieval trading and management game where players can develop professions, run businesses and lead guilds together.
 
-[Getting started](#getting-started) · [Mining example](#iron-ore-mining) · [Development roadmap](#development-roadmap) · [Runtime testing](#runtime-testing)
+[Getting started](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#getting-started) · [Mining example](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#iron-ore-mining) · [Survival and recovery](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#survival-and-recovery) · [Development roadmap](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#development-roadmap) · [Runtime testing](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#runtime-testing)
 
 ## Development Progress
 
-| Development Progress | Status |
-|---|---|
-| Core Modules Completed | 17/30 |
-| Curriculum Completion | 56.67% |
-| Optional Modules Completed | 1 |
-| Latest Completed Module | GM-017 — Randomised Resource Gathering |
-| Next Module | GM-018 — Hunger and Equipment Durability |
-| Successful Manual Runtime Tests | 69 |
+| **Development Progress**        | **Status**                               |
+| ------------------------------- | ---------------------------------------- |
+| Core Modules Completed          | 18/30                                    |
+| Curriculum Completion           | 60%                                      |
+| Optional Modules Completed      | 1                                        |
+| Latest Completed Module         | GM-018 — Survival and Recovery           |
+| Next Module                     | GM-019 — Arrays and Resource Management  |
+| Successful Manual Runtime Tests | 77                                       |
 
 ## Current Features
 
@@ -29,7 +29,7 @@ I built this C++ console prototype for my Games Programming admissions portfolio
 
 - Interactive character name and age selection.
 - Character profession and guild rank.
-- Health, hunger and stamina attributes.
+- Health, fullness and stamina, each starting at 100.
 - Experience and reputation variables.
 - Independent character summary interface.
 - Character identity preservation throughout gameplay.
@@ -50,14 +50,21 @@ I built this C++ console prototype for my Games Programming admissions portfolio
 
 ### Resource Gathering
 
-- Visit the Iron Ore Mine to gather 1–5 units of ore per attempt.
+- Visit the Iron Ore Mine to gather 1–5 units of ore per successful attempt.
 - See the current inventory, possible yield and updated ore total.
 - Sell mined ore at the blacksmith shop or keep it for crafting.
+
+### Survival and Recovery
+
+- Spend stamina and fullness when mining.
+- Rest to recover stamina and eat bread to restore fullness.
+- Take starvation damage when starting a successful mining action with zero fullness.
+- Recover from unconsciousness with reduced statistics and a percentage-based financial penalty.
 
 ### Inventory and Equipment
 
 - Independent player inventory interface.
-- Inventory containing iron ore, wood, a hammer and iron swords.
+- Inventory containing iron ore, wood, bread, a hammer and iron swords.
 - Boolean-based equipment ownership system.
 - Individual blacksmith equipment ownership checks.
 - Independent equipment inspection interface.
@@ -77,7 +84,7 @@ I built this C++ console prototype for my Games Programming admissions portfolio
 
 ### Interactive Gameplay
 
-- Interactive eight-option main gameplay menu presented by a reusable function.
+- Interactive ten-option main gameplay menu presented by a reusable function.
 - Continuous gameplay using a persistent main gameplay loop.
 - Menu-driven architecture using switch statements.
 - Independent gameplay activity selection.
@@ -91,7 +98,7 @@ I built this C++ console prototype for my Games Programming admissions portfolio
 
 ### Character Creation
 
-```text
+```
 ================================
       CHARACTER CREATION
 ================================
@@ -103,11 +110,12 @@ Ragnar
 Enter your age:
 
 23
+
 ```
 
 ### Interactive Main Menu
 
-```text
+```
 ================================
         GUILD'S MASTER
 ================================
@@ -119,11 +127,14 @@ Enter your age:
 5. Craft Products
 6. Character Summary
 7. Iron Ore Mine
-8. Exit Game
+8. Rest
+9. Eat
+10. Exit Game
 
 ================================
 
 Enter your choice:
+
 ```
 
 The player can independently select any available activity without being required to complete unrelated gameplay actions.
@@ -132,7 +143,7 @@ The player can independently select any available activity without being require
 
 Selecting option 6 displays the player's current character information, statistics, progression and wealth.
 
-```text
+```
 ------ CHARACTER SUMMARY -------
 
 Character: Ragnar
@@ -143,7 +154,7 @@ Guild Rank: Apprentice
 --------- PLAYER STATS ---------
 
 Health: 100
-Hunger: 20
+Fullness: 100
 Stamina: 100
 
 --------- PROGRESSION ----------
@@ -158,32 +169,35 @@ Silver Coins: 2
 Gold Coins: 0
 
 ================================
+
 ```
 
 ### Player Inventory
 
 Selecting option 3 displays the player's current inventory.
 
-```text
+```
 ================================
         PLAYER INVENTORY
 ================================
 
 Iron Ore: 5
 Wood: 10
+Bread: 3
 Hammer: 1
 Iron Sword: 0
 
 ================================
+
 ```
 
-The inventory reflects mining, purchases, sales and successful crafting.
+The inventory reflects mining, purchases, sales, eating and successful crafting.
 
 ## Iron Ore Mining
 
-Choose **7. Iron Ore Mine** to mine once. Each of the five possible yields has an equal chance. The same yield can occur on consecutive visits.
+Choose **7. Iron Ore Mine** to mine once. You need at least 10 stamina. If you have less, the attempt ends without changing your statistics or inventory. Each of the five possible yields has an equal chance. The same yield can occur on consecutive visits.
 
-```text
+```
 ================================
           IRON ORE MINE
 ================================
@@ -192,42 +206,73 @@ You enter the mine...
 
 Current iron ore: 5
 
+Current Health: 100
+Current Stamina: 100
+Mining Stamina Cost: 10
+
 Minimum Mining Yield: 1
 Maximum Mining Yield: 5
 
 You gathered 4 iron ore!
 
 Updated iron ore: 9
+Remaining Health: 100
+Remaining Stamina: 90
+Remaining Fullness: 95
 ================================
+
 ```
 
-I initialise the generator once before the gameplay loop. Each visit uses the next draw from the generator. The variable `gatheredIronOre` holds the latest yield, while `ironOre` keeps the running total shared by mining, trading and crafting.
+I initialise the generator once before the gameplay loop. Each successful visit uses the next draw from the generator. The variable `gatheredIronOre` holds the latest yield, while `ironOre` keeps the running total shared by mining, trading and crafting.
 
-```cpp
+```
 gatheredIronOre = miningYield(generator);
 ironOre = ironOre + gatheredIronOre;
 ```
 
 ### One recorded session
 
-| Action | Iron ore in inventory | Wealth in copper |
-|---|---:|---:|
-| Start | 5 | 200 |
-| Mine five times, gathering 4, 4, 2, 5 and 3 | 23 | 200 |
-| Sell the 18 gathered ore at 7 copper each | 5 | 326 |
-| Buy 10 ore at 10 copper each | 15 | 226 |
-| Mine once more and gather 5 | 20 | 226 |
-| Attempt to craft five swords without all the tools | 20 | 226 |
+| **Action**                                         | **Iron ore in inventory** | **Wealth in copper** |
+| -------------------------------------------------- | ------------------------- | -------------------- |
+| Start                                              | 5                         | 200                  |
+| Mine five times, gathering 4, 4, 2, 5 and 3        | 23                        | 200                  |
+| Sell the 18 gathered ore at 7 copper each          | 5                         | 326                  |
+| Buy 10 ore at 10 copper each                       | 15                        | 226                  |
+| Mine once more and gather 5                        | 20                        | 226                  |
+| Attempt to craft five swords without all the tools | 20                        | 226                  |
 
 The five swords required 15 ore and 10 wood. The player had enough materials but lacked an anvil, a furnace and tongs. The forge rejected the request and left all 20 ore and 10 wood in the inventory.
 
+### Resting, Eating and Starvation
+
+| **Action** | **Requirement** | **Effect** |
+| --- | --- | --- |
+| 7. Iron Ore Mine | At least 10 stamina | Spend 10 stamina and up to 5 fullness. Gain 1–5 iron ore. |
+| 8. Rest | Stamina below 100 | Recover up to 25 stamina and spend up to 2 fullness. |
+| 9. Eat | Fullness below 100 and at least one loaf | Consume one loaf and restore up to 20 fullness. |
+
+I check fullness before subtracting the mining cost. A player who starts with 5 fullness finishes the trip at zero and keeps their health. The next successful mining trip costs 5 health unless the player eats first. Resting at zero fullness still works.
+
+### Unconsciousness and Recovery
+
+When health reaches zero, the player keeps their inventory, including the ore they just gathered. A travelling healer restores health to 30, stamina to 20 and fullness to 10. These are fixed values, so the recovery assignments replace the previous values.
+
+I calculate the healer’s 20% fee from total wealth in copper. Multiplying before dividing preserves the percentage until the final integer division.
+
+```cpp
+const int wealthLost = totalWealth * unconsciousnessPenaltyPercent / 100;
+totalWealth = totalWealth - wealthLost;
+```
+
+For example, a player with 357 copper loses 71 copper and wakes with 286. Recovery also works with an empty coin pouch.
+
 ## Currency System
 
-| Currency | Copper equivalent |
-|---|---:|
-| Copper | 1 |
-| Silver | 100 |
-| Gold | 10,000 |
+| **Currency** | **Copper equivalent** |
+| ------------ | --------------------- |
+| Copper       | 1                     |
+| Silver       | 100                   |
+| Gold         | 10,000                |
 
 Total wealth is stored in copper equivalents as a single source of truth.
 
@@ -239,20 +284,20 @@ Currency values are synchronised at the beginning of each gameplay iteration and
 
 GM-015 introduced four reusable functions, and GM-016 extended this approach with four additional trading functions. Eight reusable functions are now defined before `main()`.
 
-| Function | Return type | Responsibility |
-|---|---|---|
-| `displayMainMenu()` | `void` | Display the eight-option menu and input prompt |
-| `calculateGold(int totalWealth)` | `int` | Return whole gold coins |
-| `calculateSilver(int totalWealth)` | `int` | Return remaining whole silver coins |
-| `calculateCopper(int totalWealth)` | `int` | Return remaining copper coins |
-| `calculatePurchaseCost(int price, int quantity)` | `int` | Return the total purchase cost in copper equivalents |
-| `calculateSaleRevenue(int price, int quantity)` | `int` | Return the total sales revenue in copper equivalents |
-| `canPurchase(int wealth, int cost, int quantity)` | `bool` | Return whether the purchase is affordable and the quantity is positive |
-| `canSell(int availableQuantity, int quantity)` | `bool` | Return whether sufficient resources are available and the quantity is positive |
+| **Function**                                      | **Return type** | **Responsibility**                                                             |
+| ------------------------------------------------- | --------------- | ------------------------------------------------------------------------------ |
+| `displayMainMenu()`                               | `void`          | Display the ten-option menu and input prompt                                   |
+| `calculateGold(int totalWealth)`                  | `int`           | Return whole gold coins                                                        |
+| `calculateSilver(int totalWealth)`                | `int`           | Return remaining whole silver coins                                            |
+| `calculateCopper(int totalWealth)`                | `int`           | Return remaining copper coins                                                  |
+| `calculatePurchaseCost(int price, int quantity)`  | `int`           | Return the total purchase cost in copper equivalents                           |
+| `calculateSaleRevenue(int price, int quantity)`   | `int`           | Return the total sales revenue in copper equivalents                           |
+| `canPurchase(int wealth, int cost, int quantity)` | `bool`          | Return whether the purchase is affordable and the quantity is positive         |
+| `canSell(int availableQuantity, int quantity)`    | `bool`          | Return whether sufficient resources are available and the quantity is positive |
 
 The currency functions receive total wealth by value and return calculated denominations without changing the player's wealth or printing output.
 
-```cpp
+```
 goldCoins = calculateGold(totalWealth);
 silverCoins = calculateSilver(totalWealth);
 copperCoins = calculateCopper(totalWealth);
@@ -266,21 +311,21 @@ The new trading functions receive their parameters by value and return calculate
 
 Purchase and sale calculations are performed through reusable function calls:
 
-```cpp
+```
 ironOreTotalCost = calculatePurchaseCost(ironOrePrice, purchaseQuantity);
 ironOreTotalRevenue = calculateSaleRevenue(ironOreSellPrice, sellQuantity);
 ```
 
 The transaction conditions use the returned Boolean results:
 
-```cpp
+```
 if (canPurchase(totalWealth, ironOreTotalCost, purchaseQuantity))
 {
     // Process successful purchase.
 }
 ```
 
-```cpp
+```
 if (canSell(ironOre, sellQuantity))
 {
     // Process successful sale.
@@ -313,21 +358,21 @@ The trading system allows players to independently purchase and sell resources t
 
 ### Current Resource Prices
 
-| Resource | Purchase Price | Selling Price |
-|---|---:|---:|
-| Iron Ore | 10 copper | 7 copper |
+| **Resource** | **Purchase Price** | **Selling Price** |
+| ------------ | ------------------ | ----------------- |
+| Iron Ore     | 10 copper          | 7 copper          |
 
 ### Resource Purchasing Example
 
 The player purchases five iron ore for ten copper each.
 
-| Attribute | Before | After |
-|---|---:|---:|
-| Total Wealth (Copper) | 200 | 150 |
-| Iron Ore | 5 | 10 |
-| Wood | 10 | 10 |
-| Hammer | 1 | 1 |
-| Iron Sword | 0 | 0 |
+| **Attribute**         | **Before** | **After** |
+| --------------------- | ---------- | --------- |
+| Total Wealth (Copper) | 200        | 150       |
+| Iron Ore              | 5          | 10        |
+| Wood                  | 10         | 10        |
+| Hammer                | 1          | 1         |
+| Iron Sword            | 0          | 0         |
 
 The transaction deducts 50 copper from the player's wealth and adds five iron ore to the inventory.
 
@@ -335,7 +380,7 @@ The transaction deducts 50 copper from the player's wealth and adds five iron or
 
 The player sells three iron ore for seven copper each.
 
-```text
+```
 ================================
          SALE COMPLETED
 ================================
@@ -358,6 +403,7 @@ You get: 21
 
 Thank you for trading!
 ================================
+
 ```
 
 The transaction increases the player's total wealth from 200 to 221 copper while reducing the iron ore inventory from five to two.
@@ -376,7 +422,7 @@ The transaction increases the player's total wealth from 200 to 221 copper while
 
 Selecting option 4 allows the player to inspect their equipment and crafting availability.
 
-```text
+```
 ================================
       BLACKSMITH EQUIPMENT
 ================================
@@ -391,6 +437,7 @@ Tongs: Not Owned
 Crafting status: Unavailable
 
 You are missing essential equipment.
+
 ```
 
 Crafting availability requires ownership of a hammer, anvil, furnace and tongs.
@@ -414,30 +461,30 @@ The crafting system allows players to manufacture finished products using availa
 
 ### Iron Sword Crafting Recipe
 
-| Material | Quantity Required |
-|---|---:|
-| Iron Ore | 3 |
-| Wood | 2 |
+| **Material** | **Quantity Required** |
+| ------------ | --------------------- |
+| Iron Ore     | 3                     |
+| Wood         | 2                     |
 
 ### Required Equipment
 
-| Equipment | Required |
-|---|---|
-| Hammer | Yes |
-| Anvil | Yes |
-| Furnace | Yes |
-| Tongs | Yes |
+| **Equipment** | **Required** |
+| ------------- | ------------ |
+| Hammer        | Yes          |
+| Anvil         | Yes          |
+| Furnace       | Yes          |
+| Tongs         | Yes          |
 
 ### Iron Sword Crafting Example
 
 Example: Manufacturing two iron swords.
 
-| Resource | Before | After |
-|---|---:|---:|
-| Iron Ore | 6 | 0 |
-| Wood | 4 | 0 |
-| Hammer | 1 | 1 |
-| Iron Sword | 0 | 2 |
+| **Resource** | **Before** | **After** |
+| ------------ | ---------- | --------- |
+| Iron Ore     | 6          | 0         |
+| Wood         | 4          | 0         |
+| Hammer       | 1          | 1         |
+| Iron Sword   | 0          | 2         |
 
 Crafting is only successful when the player selects a positive manufacturing quantity, owns all required equipment and possesses sufficient raw materials.
 
@@ -453,7 +500,7 @@ The gameplay architecture combines while loops with switch statements, allowing 
 
 ### Gameplay Architecture
 
-```text
+```
 Character Creation
         |
         v
@@ -472,6 +519,8 @@ Character Creation
         +-- Craft Products -----+
         +-- Character Summary --+
         +-- Iron Ore Mine ------+
+        +-- Rest ---------------+
+        +-- Eat ----------------+
         +-- Invalid Selection --+
         |
         +-- Exit Game
@@ -479,20 +528,23 @@ Character Creation
           Loop Terminates
                 |
           Application Ends
+
 ```
 
 ### Main Menu Functionality
 
-| Menu Option | Functionality |
-|---|---|
-| 1. Buy Resources | Purchase iron ore using available wealth |
-| 2. Sell Resources | Sell iron ore from the player's inventory |
-| 3. View Inventory | Display current resources, equipment items and finished products |
-| 4. View Equipment | Display equipment ownership and crafting availability |
-| 5. Craft Products | Manufacture iron swords using available materials and equipment |
-| 6. Character Summary | Display character identity, statistics, progression and wealth |
-| 7. Iron Ore Mine | Gather 1–5 iron ore and add it to the inventory |
-| 8. Exit Game | End the gameplay session |
+| **Menu Option**      | **Functionality**                                                |
+| -------------------- | ---------------------------------------------------------------- |
+| 1. Buy Resources     | Purchase iron ore using available wealth                         |
+| 2. Sell Resources    | Sell iron ore from the player's inventory                        |
+| 3. View Inventory    | Display current resources, equipment items and finished products |
+| 4. View Equipment    | Display equipment ownership and crafting availability            |
+| 5. Craft Products    | Manufacture iron swords using available materials and equipment  |
+| 6. Character Summary | Display character identity, statistics, progression and wealth   |
+| 7. Iron Ore Mine     | Gather 1–5 iron ore using stamina and fullness                   |
+| 8. Rest              | Recover stamina at a cost of up to 2 fullness                    |
+| 9. Eat               | Use one loaf of bread to restore up to 20 fullness               |
+| 10. Exit Game        | End the gameplay session                                         |
 
 After completing an activity, the player automatically returns to the main menu.
 
@@ -520,24 +572,24 @@ The player performs these activities:
 
 All required crafting equipment is temporarily enabled for this demonstration.
 
-| Attribute | Starting Value | Final Value |
-|---|---:|---:|
-| Total Wealth (Copper) | 200 | 128 |
-| Iron Ore | 5 | 5 |
-| Wood | 10 | 6 |
-| Hammer | 1 | 1 |
-| Iron Sword | 0 | 2 |
-| Gold Coins | 0 | 0 |
-| Silver Coins | 2 | 1 |
-| Copper Coins | 0 | 28 |
+| **Attribute**         | **Starting Value** | **Final Value** |
+| --------------------- | ------------------ | --------------- |
+| Total Wealth (Copper) | 200                | 128             |
+| Iron Ore              | 5                  | 5               |
+| Wood                  | 10                 | 6               |
+| Hammer                | 1                  | 1               |
+| Iron Sword            | 0                  | 2               |
+| Gold Coins            | 0                  | 0               |
+| Silver Coins          | 2                  | 1               |
+| Copper Coins          | 0                  | 28              |
 
 This scenario demonstrates persistent gameplay state, independent activity selection, resource management, currency calculations and integration between trading and manufacturing systems.
 
 ### Controlled Game Termination
 
-Selecting option 8 sets `gameRunning` to `false`. The `break` statement exits the switch, and the surrounding loop ends when it checks `gameRunning` again.
+Selecting option 10 sets `gameRunning` to `false`. The `break` statement exits the switch, and the surrounding loop ends when it checks `gameRunning` again.
 
-```text
+```
 ================================
       THANK YOU FOR PLAYING
 ================================
@@ -545,9 +597,10 @@ Selecting option 8 sets `gameRunning` to `false`. The `break` statement exits th
 Your medieval adventure ends here.
 
 ================================
+
 ```
 
-Earlier milestones verified exit code 0. The exit option moved to 8 in GM-017 and awaits a fresh runtime check.
+The final GM-018 integration test confirmed that option 10 displayed the farewell message and the program exited with code 0.
 
 ## Development Roadmap
 
@@ -577,7 +630,7 @@ Earlier milestones verified exit code 0. The exit option moved to 8 in GM-017 an
 - [x] GM-015 — Functions and reusable currency management
 - [x] GM-016 — Function parameters and modular trading systems
 - [x] GM-017 — Randomised resource gathering
-- [ ] GM-018 — Hunger and equipment durability
+- [x] GM-018 — Survival and recovery
 
 ### Phase 4 — Game Architecture
 
@@ -601,75 +654,82 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 
 ## Programming Concepts Practised
 
-| Concept | Application in Guild's Master |
-|---|---|
-| Integer variables | Player statistics, currency and resource quantities |
-| String variables | Character name, profession and guild rank |
-| Boolean variables | Equipment ownership and gameplay control |
-| Variable initialisation | Establishing the player's starting game state |
-| Console input (std::cin) | Character creation, menu selections, trading and crafting quantities |
-| Console output (std::cout) | Game interfaces, inventory and transaction messages |
-| Arithmetic operators | Purchase costs, sales revenue and crafting recipes |
-| Variable reassignment | Wealth updates, material consumption and product manufacturing |
-| Integer division | Gold and silver currency calculations |
-| Modulo operator | Calculating remaining currency denominations |
-| Comparison operators | Affordability, resource availability and quantity validation |
-| Conditional statements (if, else if, else) | Determining transaction and crafting outcomes |
-| Logical AND (&&) | Combining multiple transaction and crafting requirements |
-| Logical OR (`\|\|`) | Detecting missing essential equipment |
-| Logical NOT (!) | Checking equipment that the player does not own |
-| Compound conditional expressions | Validating complete manufacturing requirements |
-| Independent conditional statements | Displaying individual equipment ownership |
-| Execution order | Calculating requirements before processing transactions |
-| Single source of truth | Centralised wealth management in copper equivalents |
-| Numerical quantity validation | Rejecting zero and negative transaction quantities |
-| Transaction validation | Preventing unaffordable purchases and invalid manufacturing |
-| Inventory management | Tracking raw materials, equipment and finished products |
-| Resource-based manufacturing | Converting iron ore and wood into iron swords |
-| Game state management | Maintaining consistent wealth and inventory values |
-| DRY principle | Identifying and reducing unnecessary code duplication |
-| Code organisation | Separating gameplay systems into commented sections |
-| Refactoring | Improving existing code structure and readability |
-| Runtime testing | Verifying gameplay mechanics through program execution |
-| Boundary value testing | Testing exact resource requirements and quantity limits |
-| Scenario testing | Verifying different equipment and resource combinations |
-| Debugging | Identifying and correcting programming errors |
-| Version control | Tracking development milestones through Git commits |
-| Technical documentation | Recording implemented mechanics, limitations and development progress |
-| While loops | Continuous gameplay execution |
-| Nested loops | Repeated player input validation practised during GM-013 |
-| Variable scope | Preserving game state across iterations |
-| Variable shadowing | Understanding local variable declarations |
-| Boolean reassignment | Gameplay continuation and termination |
-| Input stream failure detection | Detecting unsuccessful numerical input |
-| Game state synchronisation | Maintaining accurate currency displays |
-| Validation before processing | Checking input extraction before calculations |
-| Controlled program termination | Safely ending the gameplay session |
-| Switch statements | Selecting independent gameplay activities |
-| Case labels | Defining individual menu actions |
-| Default statements | Handling unmatched menu selections |
-| Break statements | Controlling switch statement execution |
-| Fall-through behaviour | Understanding execution between switch cases |
-| Menu-driven architecture | Organising interactive gameplay systems |
-| Independent activity execution | Separating individual gameplay mechanics |
-| Combined control structures | Integrating switch statements with while loops |
-| Gameplay architecture refactoring | Transforming sequential gameplay into interactive gameplay |
-| Integration testing | Verifying interactions between gameplay systems |
-| Regression testing | Verifying existing functionality after structural changes |
-| Function definitions | Creating reusable menu, currency and trading functions |
-| Function calls | Executing reusable code from the gameplay loop |
-| Return types (`void`, `int`, `bool`) | Separating display operations, calculations and validation |
-| Parameters and arguments | Passing wealth, resource quantities and prices into functions |
-| Multiple function parameters | Supplying price, quantity, cost and available resources to reusable trading logic |
-| Pass-by-value | Calculating and validating transactions without modifying the original arguments |
-| Return statements | Returning calculated denominations, transaction amounts and validation results |
-| Boolean return values | Using `canPurchase()` and `canSell()` to determine transaction outcomes |
-| Function calls in conditional expressions | Using the returned Boolean value directly in an if statement |
-| Modular programming | Separating selected responsibilities from `main()` |
-| Separation of responsibilities | Keeping transaction calculation, validation and game-state updates distinct |
-| Pseudorandom number generation | Seeding `std::mt19937` once using `std::random_device` |
-| Uniform integer distribution | Using `std::uniform_int_distribution<int>` to include both mining limits |
-| Testing random outcomes | Checking that each yield falls within range and adds correctly to the previous total |
+| **Concept**                                | **Application in Guild's Master**                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Integer variables                          | Player statistics, currency and resource quantities                                  |
+| String variables                           | Character name, profession and guild rank                                            |
+| Boolean variables                          | Equipment ownership and gameplay control                                             |
+| Variable initialisation                    | Establishing the player's starting game state                                        |
+| Console input (std::cin)                   | Character creation, menu selections, trading and crafting quantities                 |
+| Console output (std::cout)                 | Game interfaces, inventory and transaction messages                                  |
+| Arithmetic operators                       | Purchase costs, sales revenue and crafting recipes                                   |
+| Variable reassignment                      | Wealth updates, material consumption and product manufacturing                       |
+| Integer division                           | Gold and silver currency calculations                                                |
+| Modulo operator                            | Calculating remaining currency denominations                                         |
+| Comparison operators                       | Affordability, resource availability and quantity validation                         |
+| Conditional statements (if, else if, else) | Determining transaction and crafting outcomes                                        |
+| Logical AND (&&)                           | Combining multiple transaction and crafting requirements                             |
+| Logical OR (`\|\|`)                        | Detecting missing essential equipment                                                |
+| Logical NOT (!)                            | Checking equipment that the player does not own                                      |
+| Compound conditional expressions           | Validating complete manufacturing requirements                                       |
+| Independent conditional statements         | Displaying individual equipment ownership                                            |
+| Execution order                            | Calculating requirements before processing transactions                              |
+| Single source of truth                     | Centralised wealth management in copper equivalents                                  |
+| Numerical quantity validation              | Rejecting zero and negative transaction quantities                                   |
+| Transaction validation                     | Preventing unaffordable purchases and invalid manufacturing                          |
+| Inventory management                       | Tracking raw materials, equipment and finished products                              |
+| Resource-based manufacturing               | Converting iron ore and wood into iron swords                                        |
+| Game state management                      | Maintaining consistent wealth and inventory values                                   |
+| DRY principle                              | Identifying and reducing unnecessary code duplication                                |
+| Code organisation                          | Separating gameplay systems into commented sections                                  |
+| Refactoring                                | Improving existing code structure and readability                                    |
+| Runtime testing                            | Verifying gameplay mechanics through program execution                               |
+| Boundary value testing                     | Testing exact resource requirements and quantity limits                              |
+| Scenario testing                           | Verifying different equipment and resource combinations                              |
+| Debugging                                  | Identifying and correcting programming errors                                        |
+| Version control                            | Tracking development milestones through Git commits                                  |
+| Technical documentation                    | Recording implemented mechanics, limitations and development progress                |
+| While loops                                | Continuous gameplay execution                                                        |
+| Nested loops                               | Repeated player input validation practised during GM-013                             |
+| Variable scope                             | Preserving game state across iterations                                              |
+| Variable shadowing                         | Understanding local variable declarations                                            |
+| Boolean reassignment                       | Gameplay continuation and termination                                                |
+| Input stream failure detection             | Detecting unsuccessful numerical input                                               |
+| Game state synchronisation                 | Maintaining accurate currency displays                                               |
+| Validation before processing               | Checking input extraction before calculations                                        |
+| Controlled program termination             | Safely ending the gameplay session                                                   |
+| Switch statements                          | Selecting independent gameplay activities                                            |
+| Case labels                                | Defining individual menu actions                                                     |
+| Default statements                         | Handling unmatched menu selections                                                   |
+| Break statements                           | Controlling switch statement execution                                               |
+| Fall-through behaviour                     | Understanding execution between switch cases                                         |
+| Menu-driven architecture                   | Organising interactive gameplay systems                                              |
+| Independent activity execution             | Separating individual gameplay mechanics                                             |
+| Combined control structures                | Integrating switch statements with while loops                                       |
+| Gameplay architecture refactoring          | Transforming sequential gameplay into interactive gameplay                           |
+| Integration testing                        | Verifying interactions between gameplay systems                                      |
+| Regression testing                         | Verifying existing functionality after structural changes                            |
+| Function definitions                       | Creating reusable menu, currency and trading functions                               |
+| Function calls                             | Executing reusable code from the gameplay loop                                       |
+| Return types (`void`, `int`, `bool`)       | Separating display operations, calculations and validation                           |
+| Parameters and arguments                   | Passing wealth, resource quantities and prices into functions                        |
+| Multiple function parameters               | Supplying price, quantity, cost and available resources to reusable trading logic    |
+| Pass-by-value                              | Calculating and validating transactions without modifying the original arguments     |
+| Return statements                          | Returning calculated denominations, transaction amounts and validation results       |
+| Boolean return values                      | Using `canPurchase()` and `canSell()` to determine transaction outcomes              |
+| Function calls in conditional expressions  | Using the returned Boolean value directly in an if statement                         |
+| Modular programming                        | Separating selected responsibilities from `main()`                                   |
+| Separation of responsibilities             | Keeping transaction calculation, validation and game-state updates distinct          |
+| Pseudorandom number generation             | Seeding `std::mt19937` once using `std::random_device`                               |
+| Uniform integer distribution               | Using `std::uniform_int_distribution<int>` to include both mining limits             |
+| Testing random outcomes                    | Checking that each yield falls within range and adds correctly to the previous total |
+| Named constants (`const int`)              | Defining stamina costs, recovery values and the financial penalty percentage         |
+| Block scope and local constants            | Saving `previousHealth` inside the starvation block before applying damage           |
+| Clamping values                            | Keeping health and fullness at or above 0 and capping recovery at 100                |
+| Calculating actual damage                  | Subtracting final health from previous health after applying the lower limit         |
+| Combined conditions (`&&`)                 | Checking fullness and bread availability before consuming a loaf                     |
+| Direct assignment and addition             | Setting fixed values after unconsciousness and adding recovery during rest           |
+| Percentage calculations with integers      | Multiplying wealth by the penalty percentage before dividing by 100                  |
 
 ## Runtime Testing
 
@@ -677,102 +737,102 @@ Runtime testing is performed throughout development to verify gameplay mechanics
 
 ### GM-009 — Purchase Transaction Validation
 
-| Test scenario | Result |
-|---|---|
-| Negative purchase quantity | Passed |
-| Zero purchase quantity | Passed |
-| Successful purchase | Passed |
-| Purchase using all available wealth | Passed |
-| Purchase exceeding available wealth | Passed |
+| **Test scenario**                   | **Result** |
+| ----------------------------------- | ---------- |
+| Negative purchase quantity          | Passed     |
+| Zero purchase quantity              | Passed     |
+| Successful purchase                 | Passed     |
+| Purchase using all available wealth | Passed     |
+| Purchase exceeding available wealth | Passed     |
 
 **Tests passed: 5/5**
 
 ### GM-010 — Resource Selling
 
-| Test scenario | Result |
-|---|---|
-| Successful purchase followed by resource selling | Passed |
-| Selling the entire iron ore inventory | Passed |
-| Zero selling quantity | Passed |
-| Selling more resources than available | Passed |
-| Selling resources from the starting inventory | Passed |
-| Negative selling quantity | Passed |
+| **Test scenario**                                | **Result** |
+| ------------------------------------------------ | ---------- |
+| Successful purchase followed by resource selling | Passed     |
+| Selling the entire iron ore inventory            | Passed     |
+| Zero selling quantity                            | Passed     |
+| Selling more resources than available            | Passed     |
+| Selling resources from the starting inventory    | Passed     |
+| Negative selling quantity                        | Passed     |
 
 **Tests passed: 6/6**
 
 ### GM-011 — Equipment Ownership
 
-| Test scenario | Result |
-|---|---|
-| Hammer owned, remaining equipment missing | Passed |
-| All required equipment owned | Passed |
-| Tongs missing | Passed |
-| Hammer missing | Passed |
-| No equipment owned | Passed |
+| **Test scenario**                         | **Result** |
+| ----------------------------------------- | ---------- |
+| Hammer owned, remaining equipment missing | Passed     |
+| All required equipment owned              | Passed     |
+| Tongs missing                             | Passed     |
+| Hammer missing                            | Passed     |
+| No equipment owned                        | Passed     |
 
 **Tests passed: 5/5**
 
 ### GM-012 — Crafting and Manufacturing
 
-| Test scenario | Result |
-|---|---|
-| Successful manufacturing | Passed |
-| Insufficient iron ore | Passed |
-| Insufficient wood | Passed |
-| Missing essential equipment | Passed |
-| Zero crafting quantity | Passed |
-| Negative crafting quantity | Passed |
-| Exact material requirements | Passed |
+| **Test scenario**           | **Result** |
+| --------------------------- | ---------- |
+| Successful manufacturing    | Passed     |
+| Insufficient iron ore       | Passed     |
+| Insufficient wood           | Passed     |
+| Missing essential equipment | Passed     |
+| Zero crafting quantity      | Passed     |
+| Negative crafting quantity  | Passed     |
+| Exact material requirements | Passed     |
 
 **Tests passed: 7/7**
 
 ### GM-013 — While Loops and Continuous Gameplay
 
-| Test scenario | Result |
-|---|---|
-| Immediate gameplay termination | Passed |
-| Wealth and inventory preservation | Passed |
-| Invalid numerical continuation choices | Passed |
-| Manufacturing state preservation | Passed |
-| Non-numerical continuation input | Passed |
-| Non-numerical input inside nested validation loop | Passed |
+| **Test scenario**                                 | **Result** |
+| ------------------------------------------------- | ---------- |
+| Immediate gameplay termination                    | Passed     |
+| Wealth and inventory preservation                 | Passed     |
+| Invalid numerical continuation choices            | Passed     |
+| Manufacturing state preservation                  | Passed     |
+| Non-numerical continuation input                  | Passed     |
+| Non-numerical input inside nested validation loop | Passed     |
 
 **Tests passed: 6/6**
 
 ### GM-014 — Switch Statements and Interactive Main Menu
 
-| Test scenario | Result |
-|---|---|
-| Immediate game termination | Passed |
-| Independent resource purchasing | Passed |
-| Independent resource selling | Passed |
-| Equipment inspection | Passed |
-| Unsuccessful crafting | Passed |
-| Successful crafting | Passed |
-| Invalid numerical menu selections | Passed |
-| Non-numerical menu input | Passed |
-| Persistent gameplay and combined activities | Passed |
+| **Test scenario**                           | **Result** |
+| ------------------------------------------- | ---------- |
+| Immediate game termination                  | Passed     |
+| Independent resource purchasing             | Passed     |
+| Independent resource selling                | Passed     |
+| Equipment inspection                        | Passed     |
+| Unsuccessful crafting                       | Passed     |
+| Successful crafting                         | Passed     |
+| Invalid numerical menu selections           | Passed     |
+| Non-numerical menu input                    | Passed     |
+| Persistent gameplay and combined activities | Passed     |
 
 **Tests passed: 9/9**
 
 ### GM-015 — Functions and Reusable Currency Management
 
-| Test scenario | Result |
-|---|---|
-| Default wealth: 200 copper | Passed |
-| Boundary: 0 copper | Passed |
-| Boundary: 99 copper | Passed |
-| Boundary: 100 copper | Passed |
-| Boundary: 9,999 copper | Passed |
-| Boundary: 10,000 copper | Passed |
-| Currency conversion: 15,750 copper | Passed |
-| Currency conversion: 127,845 copper | Passed |
-| Purchase transaction | Passed |
-| Selling transaction | Passed |
-| Combined trading, crafting and inspection | Passed |
-| Invalid numerical menu selection | Passed |
-| Non-numerical menu input | Passed |
-| Independent controlled termination | Passed |
+| **Test scenario**                         | **Result** |
+| ----------------------------------------- | ---------- |
+| Default wealth: 200 copper                | Passed     |
+| Boundary: 0 copper                        | Passed     |
+| Boundary: 99 copper                       | Passed     |
+| Boundary: 100 copper                      | Passed     |
+| Boundary: 9,999 copper                    | Passed     |
+| Boundary: 10,000 copper                   | Passed     |
+| Currency conversion: 15,750 copper        | Passed     |
+| Currency conversion: 127,845 copper       | Passed     |
+| Purchase transaction                      | Passed     |
+| Selling transaction                       | Passed     |
+| Combined trading, crafting and inspection | Passed     |
+| Invalid numerical menu selection          | Passed     |
+| Non-numerical menu input                  | Passed     |
+| Independent controlled termination        | Passed     |
 
 **Tests passed: 14/14**
 
@@ -782,22 +842,22 @@ The displayed outcomes are supported by screenshots. Starting wealth declaration
 
 The trading system was regression-tested after extracting its calculation and validation functions. Individual trading scenarios use the default starting state of 200 copper and five iron ore.
 
-| Test scenario | Expected outcome | Result |
-|---|---|---|
-| Purchase 5 iron ore | Cost 50 copper; wealth 150; inventory 10 iron ore | Passed |
-| Purchase 20 iron ore (exact affordability) | Cost 200 copper; wealth 0; inventory 25 iron ore | Passed |
-| Purchase 21 iron ore (insufficient funds) | Rejected; wealth and inventory unchanged | Passed |
-| Purchase 0 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
-| Purchase -5 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
-| Sell 3 iron ore | Revenue 21 copper; wealth 221; inventory 2 iron ore | Passed |
-| Sell 5 iron ore (entire inventory) | Revenue 35 copper; wealth 235; inventory 0 iron ore | Passed |
-| Sell 6 iron ore (insufficient inventory) | Rejected; wealth and inventory unchanged | Passed |
-| Sell 0 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
-| Sell -3 iron ore | Rejected as an invalid quantity; state unchanged | Passed |
-| Combined gameplay and trading regression | Existing gameplay and state updates remain consistent | Passed (developer-reported) |
-| Invalid numerical menu selection | Invalid selection rejected | Not repeated |
-| Non-numerical menu input | Input failure detected | Not repeated |
-| Independent controlled termination | Exit option terminates the gameplay loop | Not repeated |
+| **Test scenario**                          | **Expected outcome**                                  | **Result**                  |
+| ------------------------------------------ | ----------------------------------------------------- | --------------------------- |
+| Purchase 5 iron ore                        | Cost 50 copper; wealth 150; inventory 10 iron ore     | Passed                      |
+| Purchase 20 iron ore (exact affordability) | Cost 200 copper; wealth 0; inventory 25 iron ore      | Passed                      |
+| Purchase 21 iron ore (insufficient funds)  | Rejected; wealth and inventory unchanged              | Passed                      |
+| Purchase 0 iron ore                        | Rejected as an invalid quantity; state unchanged      | Passed                      |
+| Purchase -5 iron ore                       | Rejected as an invalid quantity; state unchanged      | Passed                      |
+| Sell 3 iron ore                            | Revenue 21 copper; wealth 221; inventory 2 iron ore   | Passed                      |
+| Sell 5 iron ore (entire inventory)         | Revenue 35 copper; wealth 235; inventory 0 iron ore   | Passed                      |
+| Sell 6 iron ore (insufficient inventory)   | Rejected; wealth and inventory unchanged              | Passed                      |
+| Sell 0 iron ore                            | Rejected as an invalid quantity; state unchanged      | Passed                      |
+| Sell -3 iron ore                           | Rejected as an invalid quantity; state unchanged      | Passed                      |
+| Combined gameplay and trading regression   | Existing gameplay and state updates remain consistent | Passed (developer-reported) |
+| Invalid numerical menu selection           | Invalid selection rejected                            | Not repeated                |
+| Non-numerical menu input                   | Input failure detected                                | Not repeated                |
+| Independent controlled termination         | Exit option terminates the gameplay loop              | Not repeated                |
 
 **Tests executed: 11/14 — 11 passed, 0 failed, 3 not repeated.**
 
@@ -805,35 +865,55 @@ Ten individual trading scenarios have screenshot-supported outcomes. The combine
 
 ### GM-017 — Randomised Resource Gathering
 
-| Scenario | Observed outcome | Result |
-|---|---|---|
-| First mining attempt | Gathered 4 ore and increased the inventory from 5 to 9 | Passed |
-| Repeated mining | Five yields of 4, 4, 2, 5 and 3 brought the total to 23 | Passed |
-| Inventory synchronisation | Option 3 showed 23 ore, 10 wood, 1 hammer and 0 swords. Wealth remained at 200 copper | Passed |
-| Mining followed by selling | Selling 18 ore earned 126 copper and left 5 ore and 326 copper | Passed |
-| Purchasing followed by mining | Buying 10 ore and mining 5 brought the inventory to 20 ore. Wealth remained at 226 copper after mining | Passed |
-| Missing equipment protection | Crafting five swords failed with the correct message. The inventory retained 20 ore and 10 wood | Passed |
+| **Scenario**                  | **Observed outcome**                                                                                   | **Result** |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ | ---------- |
+| First mining attempt          | Gathered 4 ore and increased the inventory from 5 to 9                                                 | Passed     |
+| Repeated mining               | Five yields of 4, 4, 2, 5 and 3 brought the total to 23                                                | Passed     |
+| Inventory synchronisation     | Option 3 showed 23 ore, 10 wood, 1 hammer and 0 swords. Wealth remained at 200 copper                  | Passed     |
+| Mining followed by selling    | Selling 18 ore earned 126 copper and left 5 ore and 326 copper                                         | Passed     |
+| Purchasing followed by mining | Buying 10 ore and mining 5 brought the inventory to 20 ore. Wealth remained at 226 copper after mining | Passed     |
+| Missing equipment protection  | Crafting five swords failed with the correct message. The inventory retained 20 ore and 10 wood        | Passed     |
 
 **Six manual scenarios passed.** The screenshots show the maximum yield of 5. The observed yields ranged from 2 to 5. This small sample cannot establish how frequently each outcome occurs.
 
-**Deferred checks** include successful forging with mined ore, dedicated yield boundary tests, invalid menu selections and exiting through option 8. The menu screenshot confirms that all eight options are visible. Deferred checks are excluded from the pass total.
+**Deferred checks in GM-017** included successful forging with mined ore, dedicated yield boundary tests, invalid menu selections and exiting through option 8. The menu screenshot confirms that all eight options are visible. Deferred checks are excluded from the pass total.
+
+### GM-018 — Survival and Recovery
+
+I completed eight manual integration tests on 21 December 2026. I used temporary starting values to reach starvation and zero wealth, then restored the original values for the final gameplay session.
+
+| **Test** | **Observed outcome** | **Result** |
+| --- | --- | --- |
+| 1. Starvation and unconsciousness | The second mining trip reduced health from 3 to 0. The player lost 71 of 357 copper and recovered with 30 health, 20 stamina and 10 fullness. | Passed |
+| 2. Mining and fullness consumption | Two trips increased ore from 13 to 19. A third attempt at zero stamina left health at 30 and inventory unchanged. | Passed |
+| 3. Resting and fullness consumption | Resting at zero fullness restored 25 stamina. After eating and resting three more times, an extra rest left stamina at 100 and fullness at 14. | Passed |
+| 4. Bread consumption and inventory | Eating twice increased fullness from 14 to 34 to 54. The inventory showed both loaves had been consumed. | Passed |
+| 5. Maximum fullness protection | Eating at 95 raised fullness to 100. A second attempt left the two remaining loaves untouched. | Passed |
+| 6. Eating without bread | Two unsuccessful attempts left fullness at 54 and bread at 0. | Passed |
+| 7. Financial penalty with zero wealth | The player lost 5 health, recovered with 0 copper and retained all 9 iron ore. | Passed |
+| 8. Complete survival gameplay loop | Five mining trips, two rests and one meal left 100 health, 100 stamina, 91 fullness, 18 ore, 2 loaves and 2 silver. Option 10 exited with code 0. | Passed |
+
+**What I learned while debugging.** I originally calculated health lost before limiting health to zero. With only 3 health left, that calculation would report a loss of 5. I moved the calculation below the minimum health check so the message shows the actual loss of 3.
+
+**Repeat the final test** with the default starting values and select `6 → 7 → 7 → 7 → 7 → 8 → 9 → 7 → 8 → 3 → 6 → 10`. My yields were 1, 3, 3, 2 and 4. They added 13 ore to the starting 5. On another run, compare the final inventory with the starting amount plus the five recorded yields.
 
 ### Runtime Testing Summary
 
-| Milestone | System tested | Recorded passes |
-|---|---|---:|
-| GM-009 | Purchase validation | 5 |
-| GM-010 | Resource selling | 6 |
-| GM-011 | Equipment ownership | 5 |
-| GM-012 | Crafting and manufacturing | 7 |
-| GM-013 | While loops and continuous gameplay | 6 |
-| GM-014 | Switch statements and interactive main menu | 9 |
-| GM-015 | Functions and currency regression | 14 |
-| GM-016 | Parameterised trading functions and regression | 11 |
-| GM-017 | Mining, trading and crafting checks | 6 |
-| **Total** | | **69** |
+| **Milestone** | **System tested**                              | **Recorded passes** |
+| ------------- | ---------------------------------------------- | ------------------- |
+| GM-009        | Purchase validation                            | 5                   |
+| GM-010        | Resource selling                               | 6                   |
+| GM-011        | Equipment ownership                            | 5                   |
+| GM-012        | Crafting and manufacturing                     | 7                   |
+| GM-013        | While loops and continuous gameplay            | 6                   |
+| GM-014        | Switch statements and interactive main menu    | 9                   |
+| GM-015        | Functions and currency regression              | 14                  |
+| GM-016        | Parameterised trading functions and regression | 11                  |
+| GM-017        | Mining, trading and crafting checks            | 6                   |
+| GM-018        | Survival and recovery integration              | 8                   |
+| **Total**     |                                                | **77**              |
 
-Across these milestones, 54 recorded passes have screenshot evidence and 15 were self-reported. The total includes repeated checks after code changes. Each milestone records its own results, so a pass on an earlier version does not establish that the latest version still behaves the same way.
+Across these milestones, 62 recorded passes have screenshot evidence and 15 were self-reported. The total includes repeated checks after code changes. Each milestone records its own results, so a pass on an earlier version does not establish that the latest version still behaves the same way.
 
 ### Testing Methodology
 
@@ -879,20 +959,22 @@ Automated unit testing is not yet implemented.
 7. Enter a numerical character age.
 8. Select an activity from the interactive main menu.
 9. Continue selecting activities while maintaining your gameplay state.
-10. Select option 8 to exit the application.
+10. Select option 10 to exit the application.
 
 ### Gameplay Controls
 
-| Input | Action |
-|---|---|
-| 1 | Buy Resources |
-| 2 | Sell Resources |
-| 3 | View Inventory |
-| 4 | View Equipment |
-| 5 | Craft Products |
-| 6 | Character Summary |
-| 7 | Iron Ore Mine |
-| 8 | Exit Game |
+| **Input** | **Action**        |
+| --------- | ----------------- |
+| 1         | Buy Resources     |
+| 2         | Sell Resources    |
+| 3         | View Inventory    |
+| 4         | View Equipment    |
+| 5         | Craft Products    |
+| 6         | Character Summary |
+| 7         | Iron Ore Mine     |
+| 8         | Rest              |
+| 9         | Eat               |
+| 10        | Exit Game         |
 
 ### Crafting Demonstration
 
@@ -919,7 +1001,7 @@ Restore the original equipment configuration after completing the demonstration.
 - Menu display, currency calculations and trading calculation/validation functions are modularised, but transaction execution, crafting and most gameplay interfaces remain inside a large `main()` function.
 - Inventory display and input validation logic remain duplicated.
 - Currency denominations are hardcoded.
-- Stamina, experience and reputation are currently stored attributes rather than fully functional mechanics.
+- Experience and reputation are stored but do not yet change during gameplay.
 - Character progression and guild rank advancement are not yet implemented.
 - Graphics and multiplayer are not yet implemented.
 - Equipment ownership is currently determined by predefined starting values.
@@ -929,16 +1011,17 @@ Restore the original equipment configuration after completing the demonstration.
 - Negative material requirements are displayed before crafting quantity validation.
 - Crafting does not yet affect stamina, experience or equipment durability.
 - Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
-- Mining is limited to iron ore and currently costs no coins or stamina.
+- Mining is limited to iron ore.
+- Bread is the only available food. The player cannot yet buy or craft more bread.
 - Production automation is planned.
 - Dynamic supply, demand and market pricing are not yet implemented.
 - Runtime testing is currently performed manually rather than through automated unit tests.
 
 ## Next Development Milestone
 
-### GM-018 — Hunger and Equipment Durability
+### GM-019 — Arrays and Resource Management
 
-I plan to start by linking mining to stamina. I will then explore how repeated work affects hunger and equipment condition. One useful test case is a player with exactly enough stamina for one more mining attempt.
+I plan to practise storing iron ore, wood and bread quantities in a fixed-size array. My first check will be to consume one loaf and verify that the amounts of iron ore and wood stay unchanged.
 
 ## Long-Term Vision
 
@@ -972,13 +1055,13 @@ The current priority is to establish strong programming foundations before expan
 
 ## Technologies and Tools
 
-| Technology | Purpose |
-|---|---|
-| C++ | Core programming language |
-| Visual Studio Community 2026 | Development environment |
-| Git | Version control |
-| GitHub | Source code management and portfolio |
-| Windows | Development platform |
+| **Technology**               | **Purpose**                          |
+| ---------------------------- | ------------------------------------ |
+| C++                          | Core programming language            |
+| Visual Studio Community 2026 | Development environment              |
+| Git                          | Version control                      |
+| GitHub                       | Source code management and portfolio |
+| Windows                      | Development platform                 |
 
 ## Development Methodology
 
@@ -1030,6 +1113,7 @@ I am Norbert Szegedi (NorS), an aspiring game programmer interested in simulatio
 Guild's Master represents my practical journey into C++ programming and game development, combining structured learning with the gradual development of an original game concept.
 
 **GitHub:** [nors-projects](https://github.com/nors-projects)
+
 
 ---
 
