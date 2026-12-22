@@ -125,18 +125,33 @@ int main()
 	int goldCoins = 0;
 
 
-	// Player Inventory
+	// Player Inventory //
 
-	int ironOre = 5;
-	int wood = 10;
-	int bread = 3;
-	int hammer = 1;
-	int ironSword = 0;
+	// Inventory Constants
+
+	const int inventorySize = 5;
+
+
+	// Resource Index Constants
+
+	const int ironOreIndex = 0;
+	const int woodIndex = 1;
+	const int breadIndex = 2;
+	const int hammerIndex = 3;
+	const int ironSwordIndex = 4;
+
+	// Item Names
+
+	std::string itemNames[inventorySize] = { "Iron Ore", "Wood", "Bread", "Hammer", "Iron Sword" };
+
+	// Item Quantities
+
+	int itemQuantities[inventorySize] = { 5, 10, 3, 1, 0 };
 
 
 	// Equipment Ownership
 
-	bool hasHammer = hammer > 0;
+
 	bool hasAnvil = false;
 	bool hasFurnace = false;
 	bool hasTongs = false;
@@ -207,6 +222,11 @@ int main()
 
 	while (gameRunning)
 	{
+		// Equipment Ownership Update
+
+		bool hasHammer = (itemQuantities[hammerIndex] > 0);
+
+
 		// Currency Conversion
 
 		goldCoins = calculateGold(totalWealth);
@@ -256,7 +276,7 @@ int main()
 			if (canPurchase(totalWealth, ironOreTotalCost, purchaseQuantity))
 			{
 				totalWealth = totalWealth - ironOreTotalCost;
-				ironOre = ironOre + purchaseQuantity;
+				itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] + purchaseQuantity;
 
 				std::cout << "================================\n";
 				std::cout << "       PURCHASE COMPLETED       \n";
@@ -274,10 +294,10 @@ int main()
 
 				std::cout << "---------- INVENTORY ----------\n\n";
 
-				std::cout << "Iron Ore: " << ironOre << "\n";
-				std::cout << "Wood: " << wood << "\n";
-				std::cout << "Hammer: " << hammer << "\n";
-				std::cout << "Iron Sword: " << ironSword << "\n\n";
+				for (int i = 0; i < inventorySize;i++)
+				{
+					std::cout << itemNames[i] << ": " << itemQuantities[i] << "\n";
+				}
 
 				std::cout << "Thank you for your purchase!\n";
 				std::cout << "================================\n";
@@ -314,7 +334,7 @@ int main()
 			std::cout << "     BLACKSMITH - SELLING       \n";
 			std::cout << "================================\n\n";
 
-			std::cout << "Iron Ore in the inventory: " << ironOre << "\n";
+			std::cout << "Iron Ore in the inventory: " << itemQuantities[ironOreIndex] << "\n";
 			std::cout << "Selling price: " << ironOreSellPrice << " copper per iron ore\n\n";
 
 			std::cout << "How much iron ore would you like to sell?\n\n";
@@ -331,10 +351,10 @@ int main()
 
 			// Selling Transaction
 
-			if (canSell(ironOre, sellQuantity))
+			if (canSell(itemQuantities[ironOreIndex], sellQuantity))
 			{
 				totalWealth = totalWealth + ironOreTotalRevenue;
-				ironOre = ironOre - sellQuantity;
+				itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] - sellQuantity;
 
 				std::cout << "================================\n";
 				std::cout << "         SALE COMPLETED         \n";
@@ -352,10 +372,10 @@ int main()
 
 				std::cout << "---------- INVENTORY ----------\n\n";
 
-				std::cout << "Iron Ore: " << ironOre << "\n";
-				std::cout << "Wood: " << wood << "\n";
-				std::cout << "Hammer: " << hammer << "\n";
-				std::cout << "Iron Sword: " << ironSword << "\n\n";
+				for (int i = 0; i < inventorySize;i++)
+				{
+					std::cout << itemNames[i] << ": " << itemQuantities[i] << "\n";
+				}
 
 				std::cout << "You sold: " << sellQuantity << "\n";
 				std::cout << "You get: " << ironOreTotalRevenue << "\n\n";
@@ -395,12 +415,10 @@ int main()
 			std::cout << "        PLAYER INVENTORY        \n";
 			std::cout << "================================\n\n";
 
-			std::cout << "Iron Ore: " << ironOre << "\n";
-			std::cout << "Wood: " << wood << "\n";
-			std::cout << "Bread: " << bread << "\n";
-			std::cout << "Hammer: " << hammer << "\n";
-			std::cout << "Iron Sword: " << ironSword << "\n\n";
-
+			for (int i = 0; i < inventorySize;i++)
+			{
+				std::cout << itemNames[i] << ": " << itemQuantities[i] << "\n";
+			}
 			std::cout << "================================\n";
 			break;
 
@@ -484,8 +502,8 @@ int main()
 			std::cout << "Wood: " << woodRequired << "\n\n";
 
 			std::cout << "Available materials:\n";
-			std::cout << "Iron Ore: " << ironOre << "\n";
-			std::cout << "Wood: " << wood << "\n\n";
+			std::cout << "Iron Ore: " << itemQuantities[ironOreIndex] << "\n";
+			std::cout << "Wood: " << itemQuantities[woodIndex] << "\n\n";
 
 			std::cout << "How many iron swords would you like to craft?\n\n";
 			std::cin >> craftQuantity;
@@ -502,11 +520,19 @@ int main()
 
 			// Crafting Validation
 
-			if (craftQuantity > 0 && ironOre >= totalIronOreRequired && wood >= totalWoodRequired && hasHammer && hasTongs && hasFurnace && hasAnvil)
+			if (craftQuantity > 0 &&
+				itemQuantities[ironOreIndex] >=
+				totalIronOreRequired &&
+				itemQuantities[woodIndex] >=
+				totalWoodRequired &&
+				hasHammer &&
+				hasTongs &&
+				hasFurnace &&
+				hasAnvil)
 			{
-				ironOre = ironOre - totalIronOreRequired;
-				wood = wood - totalWoodRequired;
-				ironSword = ironSword + craftQuantity;
+				itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] - totalIronOreRequired;
+				itemQuantities[woodIndex] = itemQuantities[woodIndex] - totalWoodRequired;
+				itemQuantities[ironSwordIndex] = itemQuantities[ironSwordIndex] + craftQuantity;
 
 				std::cout << "================================\n";
 				std::cout << "       CRAFTING COMPLETED       \n";
@@ -520,13 +546,13 @@ int main()
 
 				std::cout << "---------- INVENTORY ----------\n\n";
 
-				std::cout << "Iron Ore: " << ironOre << "\n";
-				std::cout << "Wood: " << wood << "\n";
-				std::cout << "Hammer: " << hammer << "\n";
-				std::cout << "Iron Sword: " << ironSword << "\n\n";
+				for (int i = 0; i < inventorySize;i++)
+				{
+					std::cout << itemNames[i] << ": " << itemQuantities[i] << "\n";
+				}
 
 			}
-			else if (0 >= craftQuantity)
+			else if (craftQuantity <= 0)
 			{
 				std::cout << "================================\n";
 				std::cout << "         CRAFTING FAILED        \n";
@@ -601,7 +627,7 @@ int main()
 			std::cout << "You enter the mine...\n\n";
 
 
-			std::cout << "Current iron ore: " << ironOre << "\n\n";
+			std::cout << "Current iron ore: " << itemQuantities[ironOreIndex] << "\n\n";
 
 			std::cout << "Current Health: " << health << "\n";
 			std::cout << "Current Stamina: " << stamina << "\n";
@@ -615,7 +641,7 @@ int main()
 				// Mining Calculation
 
 				gatheredIronOre = miningYield(generator);
-				ironOre = ironOre + gatheredIronOre;
+				itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] + gatheredIronOre;
 				stamina = stamina - miningStaminaCost;
 				if (fullness == 0)
 				{
@@ -687,7 +713,7 @@ int main()
 
 				std::cout << "You gathered " << gatheredIronOre << " iron ore!\n\n";
 
-				std::cout << "Updated iron ore: " << ironOre << "\n";
+				std::cout << "Updated iron ore: " << itemQuantities[ironOreIndex] << "\n";
 				std::cout << "Remaining Health: " << health << "\n";
 				std::cout << "Remaining Stamina: " << stamina << "\n";
 				std::cout << "Remaining Fullness: " << fullness << "\n";
@@ -768,12 +794,12 @@ int main()
 
 			std::cout << "Current Fullness: " << fullness << "\n";
 			std::cout << "Maximum Fullness: " << maximumFullness << "\n";
-			std::cout << "Available Bread: " << bread << "\n";
+			std::cout << "Available Bread: " << itemQuantities[breadIndex] << "\n";
 			std::cout << "Bread Recovery: " << breadFullnessRecovery << "\n\n";
 
-			if (maximumFullness > fullness && bread > 0)
+			if (maximumFullness > fullness && itemQuantities[breadIndex] > 0)
 			{
-				bread = bread - 1;
+				itemQuantities[breadIndex] = itemQuantities[breadIndex] - 1;
 				fullness = fullness + breadFullnessRecovery;
 
 				if (fullness > maximumFullness)
@@ -781,7 +807,7 @@ int main()
 					fullness = maximumFullness;
 				}
 
-				// Eating successful
+				// Eating Successful
 
 				std::cout << "================================\n";
 				std::cout << "       YOU ATE SOME FOOD        \n";
@@ -790,12 +816,12 @@ int main()
 				std::cout << "You ate one piece of bread!\n\n";
 
 				std::cout << "Updated Fullness: " << fullness << "\n";
-				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "Remaining Bread: " << itemQuantities[breadIndex] << "\n";
 				std::cout << "================================\n";
 			}
 			else if (maximumFullness == fullness)
 			{
-				// Eating unavailable
+				// Eating Unavailable
 
 				std::cout << "================================\n";
 				std::cout << "      YOU ARE ALREADY FULL      \n";
@@ -804,12 +830,12 @@ int main()
 				std::cout << "You are stuffed!\n\n";
 
 				std::cout << "Fullness: " << fullness << "\n";
-				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "Remaining Bread: " << itemQuantities[breadIndex] << "\n";
 				std::cout << "================================\n";
 			}
 			else
 			{
-				// No bread remaining
+				// No Bread Remaining
 
 				std::cout << "================================\n";
 				std::cout << "        NOT ENOUGH BREAD        \n";
@@ -818,7 +844,7 @@ int main()
 				std::cout << "You do not have enough bread!\n\n";
 
 				std::cout << "Fullness: " << fullness << "\n";
-				std::cout << "Remaining Bread: " << bread << "\n";
+				std::cout << "Remaining Bread: " << itemQuantities[breadIndex] << "\n";
 				std::cout << "================================\n";
 			}
 
