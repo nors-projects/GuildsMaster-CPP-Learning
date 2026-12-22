@@ -10,18 +10,19 @@ In Guild's Master, you start as an apprentice blacksmith with 5 iron ore, 3 loav
 
 I built this C++ console prototype for my Games Programming admissions portfolio at SAE Institute. My long-term goal is a 3D medieval trading and management game where players can develop professions, run businesses and lead guilds together.
 
-[Getting started](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#getting-started) · [Mining example](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#iron-ore-mining) · [Survival and recovery](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#survival-and-recovery) · [Development roadmap](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#development-roadmap) · [Runtime testing](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#runtime-testing)
+[Getting started](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#getting-started) · [Inventory arrays](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#arrays-and-resource-management) · [Mining example](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#iron-ore-mining) · [Survival and recovery](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#survival-and-recovery) · [Development roadmap](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#development-roadmap) · [Runtime testing](https://github.com/nors-projects/GuildsMaster-CPP-Learning/blob/master/README.md#runtime-testing)
 
 ## Development Progress
 
 | **Development Progress**        | **Status**                               |
 | ------------------------------- | ---------------------------------------- |
-| Core Modules Completed          | 18/30                                    |
-| Curriculum Completion           | 60%                                      |
+| Core Modules Completed          | 19/30                                    |
+| Curriculum Completion           | 63.3%                                    |
 | Optional Modules Completed      | 1                                        |
-| Latest Completed Module         | GM-018 — Survival and Recovery           |
-| Next Module                     | GM-019 — Arrays and Resource Management  |
-| Successful Manual Runtime Tests | 77                                       |
+| Latest Completed Module         | GM-019 — Arrays and Resource Management  |
+| Next Module                     | GM-020 — Vectors and Dynamic Inventories |
+| Successful Manual Runtime Tests | 83                                       |
+| GM-019 Regression Scenarios     | 12/12 passed                             |
 
 ## Current Features
 
@@ -64,7 +65,9 @@ I built this C++ console prototype for my Games Programming admissions portfolio
 ### Inventory and Equipment
 
 - Independent player inventory interface.
-- Inventory containing iron ore, wood, bread, a hammer and iron swords.
+- Two fixed-size arrays store the names and quantities of iron ore, wood, bread, hammers and iron swords.
+- Trading, mining, crafting and eating all update the same inventory.
+- A `for` loop displays each item alongside its current quantity.
 - Boolean-based equipment ownership system.
 - Individual blacksmith equipment ownership checks.
 - Independent equipment inspection interface.
@@ -193,6 +196,65 @@ Iron Sword: 0
 
 The inventory reflects mining, purchases, sales, eating and successful crafting.
 
+## Arrays and Resource Management
+
+In GM-019, I replaced five individual inventory variables with two parallel arrays. I used the same index in both arrays to connect each item name to its quantity.
+
+```cpp
+const int inventorySize = 5;
+
+const int ironOreIndex = 0;
+const int woodIndex = 1;
+const int breadIndex = 2;
+const int hammerIndex = 3;
+const int ironSwordIndex = 4;
+
+std::string itemNames[inventorySize] = { "Iron Ore", "Wood", "Bread", "Hammer", "Iron Sword" };
+int itemQuantities[inventorySize] = { 5, 10, 3, 1, 0 };
+```
+
+### Inventory Indexes and Starting Quantities
+
+| **Index** | **Named constant** | **Item** | **Starting quantity** |
+| --------- | ------------------ | -------- | --------------------- |
+| 0 | `ironOreIndex` | Iron Ore | 5 |
+| 1 | `woodIndex` | Wood | 10 |
+| 2 | `breadIndex` | Bread | 3 |
+| 3 | `hammerIndex` | Hammer | 1 |
+| 4 | `ironSwordIndex` | Iron Sword | 0 |
+
+For example, `breadIndex` stays at 2 throughout the game. When the player eats a loaf, the quantity stored at that index changes from 3 to 2. Eating a second loaf reduces the quantity to 1, while the index remains 2.
+
+```cpp
+itemQuantities[breadIndex] = itemQuantities[breadIndex] - 1;
+```
+
+### Displaying the Inventory
+
+I declare the arrays before the main gameplay loop so the player keeps their items between menu selections. I use a `for` loop to display the inventory after a successful purchase, sale or crafting action and when the player selects option 3.
+
+```cpp
+for (int i = 0; i < inventorySize; i++)
+{
+    std::cout << itemNames[i] << ": " << itemQuantities[i] << "\n";
+}
+```
+
+**What I learned while debugging.** In my first version, I used `inventorySize` inside the square brackets when printing each item. With five items, that would read index 5, which is outside the array. Using `i` lets the loop read indexes 0 to 4 and stop before it reaches 5.
+
+### One Inventory Across Gameplay Systems
+
+During testing, I bought 10 iron ore, checked the inventory and sold 5. The shop, inventory and character summary showed the following changes.
+
+| **Action** | **Iron Ore** | **Wood** | **Bread** | **Hammer** | **Iron Sword** | **Wealth in copper** |
+| ---------- | ------------ | -------- | --------- | ---------- | -------------- | -------------------- |
+| Start | 5 | 10 | 3 | 1 | 0 | 200 |
+| Buy 10 iron ore | 15 | 10 | 3 | 1 | 0 | 100 |
+| Sell 5 iron ore | 10 | 10 | 3 | 1 | 0 | 135 |
+| Attempt to sell 11 iron ore | 10 | 10 | 3 | 1 | 0 | 135 |
+
+The last sale failed because the player only had 10 iron ore. I reopened the inventory and character summary to check that the failed sale left both the ore and the coin pouch unchanged.
+
 ## Iron Ore Mining
 
 Choose **7. Iron Ore Mine** to mine once. You need at least 10 stamina. If you have less, the attempt ends without changing your statistics or inventory. Each of the five possible yields has an equal chance. The same yield can occur on consecutive visits.
@@ -223,11 +285,11 @@ Remaining Fullness: 95
 
 ```
 
-I initialise the generator once before the gameplay loop. Each successful visit uses the next draw from the generator. The variable `gatheredIronOre` holds the latest yield, while `ironOre` keeps the running total shared by mining, trading and crafting.
+I initialise the generator once before the gameplay loop. Each successful visit uses the next draw from the generator. The variable `gatheredIronOre` holds the latest yield, while `itemQuantities[ironOreIndex]` keeps the running total shared by mining, trading and crafting.
 
-```
+```cpp
 gatheredIronOre = miningYield(generator);
-ironOre = ironOre + gatheredIronOre;
+itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] + gatheredIronOre;
 ```
 
 ### One recorded session
@@ -326,15 +388,17 @@ if (canPurchase(totalWealth, ironOreTotalCost, purchaseQuantity))
 ```
 
 ```
-if (canSell(ironOre, sellQuantity))
+if (canSell(itemQuantities[ironOreIndex], sellQuantity))
 {
     // Process successful sale.
 }
 ```
 
+In GM-019, I passed `itemQuantities[ironOreIndex]` into `canSell()`. The function still receives an integer, so I could reuse the original validation logic.
+
 The purchase validation requires sufficient wealth and a quantity greater than zero. The sale validation requires sufficient inventory and a quantity greater than zero. Exact affordability and exact inventory quantities are accepted.
 
-Calculation, validation and transaction execution have distinct responsibilities. The functions calculate or validate; the existing switch cases perform the actual wealth and inventory updates, currency synchronisation and transaction messages.
+Calculation, validation and transaction execution have distinct responsibilities. The functions calculate or validate. The existing switch cases perform the actual wealth and inventory updates, currency synchronisation and transaction messages.
 
 This refactoring applies the DRY principle, introduces reusable parameterised trading logic and makes it easier to extend calculations to additional resources later. Trading execution, crafting and most interface code remain inside `main()`.
 
@@ -371,6 +435,7 @@ The player purchases five iron ore for ten copper each.
 | Total Wealth (Copper) | 200        | 150       |
 | Iron Ore              | 5          | 10        |
 | Wood                  | 10         | 10        |
+| Bread                 | 3          | 3         |
 | Hammer                | 1          | 1         |
 | Iron Sword            | 0          | 0         |
 
@@ -395,6 +460,7 @@ Gold Coins: 0
 
 Iron Ore: 2
 Wood: 10
+Bread: 3
 Hammer: 1
 Iron Sword: 0
 
@@ -411,12 +477,20 @@ The transaction increases the player's total wealth from 200 to 221 copper while
 ## Equipment Ownership and Crafting Availability
 
 - Boolean-based blacksmith equipment ownership system.
-- Hammer ownership derived from the initial inventory quantity.
+- Hammer ownership recalculated from the current inventory at the beginning of each turn.
 - Individual ownership checks for hammer, anvil, furnace and tongs.
 - Player-friendly equipment ownership interface.
 - Independent equipment inspection through the main menu.
 - Crafting availability determined by required equipment.
 - Equipment requirements verified during manufacturing.
+
+In GM-019, I moved the hammer check inside the main gameplay loop, before the menu is displayed.
+
+```cpp
+bool hasHammer = (itemQuantities[hammerIndex] > 0);
+```
+
+A quantity of 0 gives `false`. Both 1 and 3 give `true` because the forge only checks whether the player owns at least one hammer.
 
 ### Equipment Ownership Example
 
@@ -477,14 +551,23 @@ The crafting system allows players to manufacture finished products using availa
 
 ### Iron Sword Crafting Example
 
-Example: Manufacturing two iron swords.
+In the GM-019 crafting test, the player started with 10 iron ore, 10 wood and all four tools. Making two iron swords consumed 6 ore and 4 wood.
 
 | **Resource** | **Before** | **After** |
 | ------------ | ---------- | --------- |
-| Iron Ore     | 6          | 0         |
-| Wood         | 4          | 0         |
+| Iron Ore     | 10         | 4         |
+| Wood         | 10         | 6         |
+| Bread        | 3          | 3         |
 | Hammer       | 1          | 1         |
 | Iron Sword   | 0          | 2         |
+
+The forge uses three inventory positions in a successful crafting transaction. It consumes the required materials and adds the finished swords. The hammer stays in the inventory so the player can use it again.
+
+```cpp
+itemQuantities[ironOreIndex] = itemQuantities[ironOreIndex] - totalIronOreRequired;
+itemQuantities[woodIndex] = itemQuantities[woodIndex] - totalWoodRequired;
+itemQuantities[ironSwordIndex] = itemQuantities[ironSwordIndex] + craftQuantity;
+```
 
 Crafting is only successful when the player selects a positive manufacturing quantity, owns all required equipment and possesses sufficient raw materials.
 
@@ -506,6 +589,7 @@ Character Creation
         v
     Main Gameplay Loop <--------+
         |                       |
+    Hammer Ownership Check      |
     Currency Function Calls     |
         |                       |
     displayMainMenu()           |
@@ -577,6 +661,7 @@ All required crafting equipment is temporarily enabled for this demonstration.
 | Total Wealth (Copper) | 200                | 128             |
 | Iron Ore              | 5                  | 5               |
 | Wood                  | 10                 | 6               |
+| Bread                 | 3                  | 3               |
 | Hammer                | 1                  | 1               |
 | Iron Sword            | 0                  | 2               |
 | Gold Coins            | 0                  | 0               |
@@ -634,7 +719,7 @@ The final GM-018 integration test confirmed that option 10 displayed the farewel
 
 ### Phase 4 — Game Architecture
 
-- [ ] GM-019 — Arrays and resource management
+- [x] GM-019 — Arrays and resource management
 - [ ] GM-020 — Vectors and dynamic inventories
 - [ ] GM-021 — Structures and item management
 - [ ] GM-022 — Classes and object-oriented programming
@@ -674,7 +759,7 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Compound conditional expressions           | Validating complete manufacturing requirements                                       |
 | Independent conditional statements         | Displaying individual equipment ownership                                            |
 | Execution order                            | Calculating requirements before processing transactions                              |
-| Single source of truth                     | Centralised wealth management in copper equivalents                                  |
+| Single source of truth                     | Keeping wealth in `totalWealth` and all five quantities in `itemQuantities`            |
 | Numerical quantity validation              | Rejecting zero and negative transaction quantities                                   |
 | Transaction validation                     | Preventing unaffordable purchases and invalid manufacturing                          |
 | Inventory management                       | Tracking raw materials, equipment and finished products                              |
@@ -730,6 +815,12 @@ The roadmap is a proposed learning plan, subject to progress and portfolio prior
 | Combined conditions (`&&`)                 | Checking fullness and bread availability before consuming a loaf                     |
 | Direct assignment and addition             | Setting fixed values after unconsciousness and adding recovery during rest           |
 | Percentage calculations with integers      | Multiplying wealth by the penalty percentage before dividing by 100                  |
+| Fixed-size arrays                          | Defining five inventory positions using `inventorySize`                               |
+| Parallel arrays                            | Matching each item name with its quantity using the same index                       |
+| Zero-based indexing                        | Accessing the first item at 0 and the last at `inventorySize - 1`                      |
+| Named index constants                      | Identifying the item affected by a gameplay action, such as `breadIndex`              |
+| For loops and array bounds                 | Displaying each item while `i < inventorySize`                                       |
+| Boolean expressions                        | Deriving hammer ownership from the current quantity on each turn                     |
 
 ## Runtime Testing
 
@@ -897,6 +988,35 @@ I completed eight manual integration tests on 21 December 2026. I used temporary
 
 **Repeat the final test** with the default starting values and select `6 → 7 → 7 → 7 → 7 → 8 → 9 → 7 → 8 → 3 → 6 → 10`. My yields were 1, 3, 3, 2 and 4. They added 13 ore to the starting 5. On another run, compare the final inventory with the starting amount plus the five recorded yields.
 
+### GM-019 — Arrays and Resource Management
+
+On 22 December 2026, I tested the first six scenarios manually in Visual Studio using Bela, a 32-year-old apprentice blacksmith. I checked the inventory and character summary after trading to make sure the changes carried over to the next menu selection.
+
+All 12 scenarios were also checked using an AI-assisted automated test script. The script supplied menu choices to the compiled game and compared the console output with the expected inventory, wealth and player statistics.
+
+| **Test** | **Observed outcome** | **Result** |
+| --- | --- | --- |
+| T01. Initial inventory | The five items appeared in the correct order with quantities of 5, 10, 3, 1 and 0. | Passed |
+| T02. Equipment ownership | The player owned a hammer and lacked the other three tools. Viewing the equipment left the inventory unchanged. | Passed |
+| T03. Successful purchase | Buying 10 ore increased the total from 5 to 15 and reduced wealth from 200 to 100 copper. | Passed |
+| T04. Failed purchase | Requests for 11 ore with only 100 copper, zero ore and negative quantities left all items and coins unchanged. | Passed |
+| T05. Successful sale | Selling 5 ore earned 35 copper. The player kept 10 ore, 1 silver and 35 copper. | Passed |
+| T06. Failed sale | Selling 11, 0 or −5 ore with 10 available left the player with 10 ore and 135 copper. | Passed |
+| T07. Crafting validation | Missing tools prevented the player from making two swords. Zero and negative quantities were rejected without consuming materials. | Passed |
+| T08. Successful crafting | With all tools enabled, 15 ore and 10 wood produced 5 swords. Separate attempts with insufficient ore or wood failed without consuming materials. | Passed |
+| T09. Iron ore mining | Each yield of 1–5 matched the inventory increase. Mining at zero stamina failed. After a collapse, the player kept the ore and paid 40 of 200 copper. | Passed |
+| T10. Food consumption | One loaf restored 20 fullness up to a maximum of 100. Eating while full or without bread left the inventory unchanged. | Passed |
+| T11. Inventory persistence | Repeated inventory checks, equipment inspection, an invalid menu selection and an attempt to rest at full stamina left the player with 10 ore and 135 copper. | Passed |
+| T12. Integrated gameplay | Buying, mining, resting, eating, selling and attempting to craft left 100 health, 85 stamina, 98 fullness and 135 copper in both equipment configurations. | Passed |
+
+**Planned regression scenarios passed: 12/12**
+
+The automated checks covered 34 gameplay sessions using GCC 14.2.0 on Linux with C++17. The same 34 sessions ran again with AddressSanitizer and UndefinedBehaviorSanitizer enabled. Leak detection was disabled for this run. All 68 sessions passed. Successful crafting used a separate test copy with `hasAnvil`, `hasFurnace` and `hasTongs` set to `true`. The original starting equipment stayed unchanged.
+
+**One recorded result from T12.** In the fully equipped test, the player started with 5 ore, bought 10 and gathered 3, 3, 5 and 4 on four mining trips. Selling 5 ore left 25. Crafting two swords used 6 ore and 4 wood. The final inventory contained 19 ore, 6 wood, 2 loaves, 1 hammer and 2 swords.
+
+**What I learned from the additional checks.** Three separate tests using `2147483647` as the purchase, sale and crafting quantity exposed signed integer overflow. In one purchase test, the displayed cost was −10 copper and the player's wealth increased from 200 to 210 copper. I need to check that the quantity is within a safe range before multiplying it by the price or recipe requirements. These three failed checks are recorded separately from the 12 planned scenarios.
+
 ### Runtime Testing Summary
 
 | **Milestone** | **System tested**                              | **Recorded passes** |
@@ -911,13 +1031,17 @@ I completed eight manual integration tests on 21 December 2026. I used temporary
 | GM-016        | Parameterised trading functions and regression | 11                  |
 | GM-017        | Mining, trading and crafting checks            | 6                   |
 | GM-018        | Survival and recovery integration              | 8                   |
-| **Total**     |                                                | **77**              |
+| GM-019        | Arrays and resource management                 | 12                  |
+| **Total**     |                                                | **89**              |
 
-Across these milestones, 62 recorded passes have screenshot evidence and 15 were self-reported. The total includes repeated checks after code changes. Each milestone records its own results, so a pass on an earlier version does not establish that the latest version still behaves the same way.
+Through GM-018, I recorded 77 manual passes, including 62 supported by screenshots and 15 self-reported. GM-019 added six manual passes with screenshots, bringing the manual total to 83.
+
+The automated checks covered those same six GM-019 scenarios and six further scenarios. I counted each scenario once per milestone, giving 89 recorded passes across the project. The 68 automated sessions include repeated runs of the same scenarios.
 
 ### Testing Methodology
 
 - Manual runtime testing.
+- Automated console input and output checks for GM-019.
 - Positive and negative scenario testing.
 - Boundary value testing.
 - Resource availability testing.
@@ -933,11 +1057,7 @@ Across these milestones, 62 recorded passes have screenshot evidence and 15 were
 
 Inventory protection during failed transactions was additionally verified through source-code inspection.
 
-These results represent the developer's recorded successful manual test scenarios following implementation and debugging across multiple development milestones.
-
-They do not represent exhaustive software testing or an independently verified automated test suite.
-
-Automated unit testing is not yet implemented.
+Each milestone records the behaviour of the version tested at the time. The GM-019 checks exercised the compiled game through its console interface. The project does not yet include automated unit tests for individual functions.
 
 ## Getting Started
 
@@ -980,7 +1100,11 @@ Automated unit testing is not yet implemented.
 
 The default character does not own all required crafting equipment.
 
-To demonstrate successful manufacturing, temporarily enable the required equipment ownership variables within the source code before building and running the application.
+To repeat the exact materials test from GM-019, temporarily set `hasAnvil`, `hasFurnace` and `hasTongs` to `true` before building. The starting inventory already contains a hammer.
+
+1. Select **1. Buy Resources** and purchase 10 iron ore.
+2. Select **5. Craft Products** and manufacture 5 iron swords.
+3. Select **3. View Inventory**. The expected quantities are 0 iron ore, 0 wood, 3 bread, 1 hammer and 5 iron swords.
 
 Restore the original equipment configuration after completing the demonstration.
 
@@ -988,7 +1112,7 @@ Restore the original equipment configuration after completing the demonstration.
 
 - Basic numerical input failure detection is implemented, but failed input extraction currently terminates the application instead of allowing recovery.
 - Decimal inputs are not yet fully validated.
-- Extremely large numerical inputs may cause integer overflow.
+- GM-019 confirmed that very large quantities can cause signed integer overflow in purchase, sale and crafting calculations. An overflowing purchase can change both wealth and inventory incorrectly.
 - Character age is not yet validated against an acceptable age range.
 - Character names currently support single-word input only.
 - Potential purchase costs and sales revenue are displayed before transaction validation.
@@ -999,29 +1123,30 @@ Restore the original equipment configuration after completing the demonstration.
 - Save and load functionality is not yet implemented.
 - Currency formulas are centralised in reusable functions, but currency update calls and coin pouch displays are still repeated.
 - Menu display, currency calculations and trading calculation/validation functions are modularised, but transaction execution, crafting and most gameplay interfaces remain inside a large `main()` function.
-- Inventory display and input validation logic remain duplicated.
+- The inventory currently has five fixed positions. Adding an item requires updating the size, index constants and both arrays.
+- Item names and quantities must stay in the same order so that each index refers to the correct item.
+- The inventory display loop is repeated in four menu options. Input validation is also repeated.
 - Currency denominations are hardcoded.
 - Experience and reputation are stored but do not yet change during gameplay.
 - Character progression and guild rank advancement are not yet implemented.
 - Graphics and multiplayer are not yet implemented.
-- Equipment ownership is currently determined by predefined starting values.
+- The anvil, furnace and tongs still use predefined ownership values.
 - Equipment purchasing is not yet implemented.
 - Currently supports one crafting recipe: Iron Sword.
 - Crafting takes place instantly.
 - Negative material requirements are displayed before crafting quantity validation.
 - Crafting does not yet affect stamina, experience or equipment durability.
-- Hammer ownership is calculated during initialisation and does not automatically update if the inventory changes.
 - Mining is limited to iron ore.
 - Bread is the only available food. The player cannot yet buy or craft more bread.
 - Production automation is planned.
 - Dynamic supply, demand and market pricing are not yet implemented.
-- Runtime testing is currently performed manually rather than through automated unit tests.
+- The automated gameplay checks run separately from the Visual Studio project.
 
 ## Next Development Milestone
 
-### GM-019 — Arrays and Resource Management
+### GM-020 — Vectors and Dynamic Inventories
 
-I plan to practise storing iron ore, wood and bread quantities in a fixed-size array. My first check will be to consume one loaf and verify that the amounts of iron ore and wood stay unchanged.
+I plan to practise using `std::vector` to add new items while the game is running. One exercise I can try is adding Silver Ore to a practice inventory and checking that the five existing items keep their original quantities.
 
 ## Long-Term Vision
 
@@ -1062,6 +1187,7 @@ The current priority is to establish strong programming foundations before expan
 | Git                          | Version control                      |
 | GitHub                       | Source code management and portfolio |
 | Windows                      | Development platform                 |
+| GCC 14.2.0 on Linux          | Additional GM-019 regression testing |
 
 ## Development Methodology
 
@@ -1074,7 +1200,7 @@ The development process consists of:
 3. Implementing practical gameplay mechanics.
 4. Reviewing source code.
 5. Identifying and correcting programming errors.
-6. Performing manual runtime tests.
+6. Performing manual runtime tests and repeating selected scenarios with automated checks.
 7. Refactoring and improving code organisation.
 8. Documenting development progress.
 9. Recording completed milestones through Git commits.
@@ -1095,7 +1221,7 @@ The portfolio is intended to demonstrate:
 - Practical application of programming knowledge.
 - Independent gameplay system implementation.
 - Logical problem-solving and debugging.
-- Game state and resource management.
+- Game state and resource management using arrays, named indexes and loops.
 - Interactive gameplay architecture.
 - Software testing and verification.
 - Source code organisation and refactoring.
